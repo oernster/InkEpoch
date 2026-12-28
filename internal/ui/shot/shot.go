@@ -8,6 +8,7 @@ import (
 	"image"
 
 	"remarkablepro-common/domain/geography"
+	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -16,12 +17,6 @@ import (
 	"inkepoch/internal/ui/layout"
 	"inkepoch/internal/ui/paint"
 )
-
-// Shot is one picture and the file name it is saved under.
-type Shot struct {
-	Name  string
-	Image *image.RGBA
-}
 
 // nowhere keeps no state.
 type nowhere struct{}
@@ -45,18 +40,18 @@ const (
 )
 
 // Draw draws the screens over atlas.
-func Draw(atlas *domain.Atlas, about screens.About, log application.Logger) ([]Shot, error) {
+func Draw(atlas *domain.Atlas, about screens.About, log application.Logger) ([]shots.Shot, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err
 	}
-	var out []Shot
+	var out []shots.Shot
 	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
 		p := paint.New(g, fonts, about, atlas)
 		size := g.Single.Map.Size()
 		d := application.Open(atlas, nowhere{}, log)
 		add := func(name string, img *image.RGBA) {
-			out = append(out, Shot{"inkepoch-" + name + "-" + string(g.Layout) + ".png", img})
+			out = append(out, shots.Shot{Name: "inkepoch-" + name + "-" + string(g.Layout) + ".png", Image: img})
 		}
 		maps := func(name string, size image.Point) {
 			closer, further := d.Zooms()

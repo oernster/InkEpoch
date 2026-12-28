@@ -62,7 +62,7 @@ func (p *Painter) row(c canvas.Canvas, r image.Rectangle, row application.Row) {
 		x = r.Min.X
 		b := RemoveBox(r)
 		right = b.Min.X
-		cross(c, float64(b.Min.X+b.Dx()/2), float64(b.Min.Y+b.Dy()/2), reach)
+		screens.Cross(c, float64(b.Min.X+b.Dx()/2), float64(b.Min.Y+b.Dy()/2), reach)
 	}
 	c.Text(text.FitWords(row.Name, c.Fits(right-x, layout.ReadPx, true)), x, r.Min.Y+nameDrop, layout.ReadPx, true, theme.Black, canvas.Start)
 	c.Text(text.FitWords(row.Under, c.Fits(right-x, layout.ReadPx, false)), x, r.Min.Y+underDrop, layout.ReadPx, false, theme.Black, canvas.Start)

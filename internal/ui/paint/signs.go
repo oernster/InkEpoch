@@ -41,9 +41,3 @@ func navSign(g canvas.Canvas, control int, marked bool) {
 		screens.Strokes(g, theme.Black, signStroke, ribbon)
 	}
 }
-
-// cross draws a cross about x, y, its arms reaching reach along each side.
-func cross(c canvas.Canvas, x, y, reach float64) {
-	const stroke = 9
-	screens.Strokes(c, theme.Black, stroke, line{{x - reach, y - reach}, {x + reach, y + reach}}, line{{x + reach, y - reach}, {x - reach, y + reach}})
-}

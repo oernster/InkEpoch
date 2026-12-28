@@ -117,7 +117,7 @@ func (p *Painter) card(c canvas.Canvas, pn layout.Panel, card application.Card) 
 	c.Text(text.FitWords(card.Under, c.Fits(at.UnderRight-under.X, layout.ReadPx, false)), under.X, under.Y, layout.ReadPx, false, theme.Black, canvas.Start)
 	screens.Button(c, at.History, historyLabel, layout.ReadPx)
 	mid := at.Close.Min.Add(at.Close.Size().Div(2))
-	cross(c, float64(mid.X), float64(mid.Y+crossUp), reach)
+	screens.Cross(c, float64(mid.X), float64(mid.Y+crossUp), reach)
 }
 
 // largest lists the largest states on the map under it (FR-006).
