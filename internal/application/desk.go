@@ -31,11 +31,14 @@ type Bookmark struct {
 // shows reports whether b is the map of o.
 func (b Bookmark) shows(o Bookmark) bool { return b.Year == o.Year && b.View == o.View }
 
-// State is what the atlas remembers when it is closed.
+// State is what the atlas remembers when it is closed. Roads names the sets of
+// roads that are on (FR-040).
 type State struct {
 	Year      domain.Year
 	View      geography.View
 	Bookmarks []Bookmark
+	Cities    bool     `json:",omitempty"`
+	Roads     []string `json:",omitempty"`
 }
 
 // Store keeps the state.
@@ -48,9 +51,10 @@ type Store interface {
 // Desk is what is showing: one map, else two years of one view side by side.
 // Only the run loop uses it.
 type Desk struct {
-	Atlas *domain.Atlas
-	store Store
-	log   Logger
+	Atlas  *domain.Atlas
+	Layers *domain.Layers
+	store  Store
+	log    Logger
 
 	years []domain.Year
 	// own is the place in years of the one shown before comparing.
@@ -59,16 +63,24 @@ type Desk struct {
 	// place is the spot tapped, none while no card is showing.
 	place *geography.Place
 	marks []Bookmark
+
+	// What is on; the city whose card is showing, noCityChosen for none.
+	cities bool
+	roads  [domain.RoadSets]bool
+	city   int
 }
 
 // Open is the desk as it was left (FR-032). A state that cannot be read is
 // logged and starts afresh.
-func Open(a *domain.Atlas, store Store, log Logger) *Desk {
+func Open(a *domain.Atlas, l *domain.Layers, store Store, log Logger) *Desk {
 	st, err := store.Read()
 	if err != nil {
 		log.Printf("the last map: %v", err)
 	}
-	d := &Desk{Atlas: a, store: store, log: log, years: []domain.Year{FirstYear}, view: domain.WholeWorld}
+	d := &Desk{Atlas: a, Layers: l, store: store, log: log, years: []domain.Year{FirstYear}, view: domain.WholeWorld, cities: st.Cities, city: noCityChosen}
+	for i, w := range roadWords {
+		d.roads[i] = slices.Contains(st.Roads, w.Kept)
+	}
 	if st.Year.Held() {
 		d.years[0], d.view = st.Year, domain.World.Usable(st.View)
 	}
@@ -83,7 +95,7 @@ func Open(a *domain.Atlas, store Store, log Logger) *Desk {
 
 // save keeps the desk as it is, logging a failure.
 func (d *Desk) save() error {
-	err := d.store.Write(State{Year: d.years[d.own], View: d.view, Bookmarks: d.marks})
+	err := d.store.Write(State{Year: d.years[d.own], View: d.view, Bookmarks: d.marks, Cities: d.cities, Roads: d.kept()})
 	if err != nil {
 		d.log.Printf("keeping the map: %v", err)
 	}
@@ -91,25 +103,32 @@ func (d *Desk) save() error {
 }
 
 // Map is one map worked out for drawing: Records are those on it, the
-// largest first; Earlier and Later say whether its arrows lead anywhere. Card
-// is that of the place tapped; none when nothing is.
+// largest first; Earlier and Later say whether its arrows lead anywhere. Roads
+// are the lines on it, none when nil; Dots its cities with a figure, the first
+// to be marked first. Card is that of the place tapped; none when nothing is.
 type Map struct {
 	Year           domain.Year
 	Frame          geography.Frame
 	Records        []int
 	Earlier, Later bool
+	Roads          *domain.RoadSet
+	Dots           []Dot
 	Card           *Card
 }
 
 // Card is what is known of the place tapped in one year. Record is the one
 // holding it, only when Recorded. Under is its second line: the years the
-// state is recorded, else what is being done about its article.
+// state is recorded, else what is being done about its article. Topic titles
+// that; there is none where nothing is recorded. A City's has a third line,
+// Says, with a dot of Radius, 0 when it has no figure (FR-047).
 type Card struct {
-	Place    geography.Place
-	Recorded bool
-	Record   int
-	Name     string
-	Under    string
+	Place             geography.Place
+	Recorded          bool
+	Record            int
+	Name, Under, Says string
+	Topic             string
+	City, Hollow      bool
+	Radius            int
 }
 
 // Comparing reports whether two maps are showing.
@@ -122,13 +141,19 @@ func (d *Desk) Zooms() (closer, further bool) {
 
 // Maps are the maps showing, each of size (FR-001, FR-024).
 func (d *Desk) Maps(size image.Point) []Map {
-	f := d.frame(size)
+	f, l := d.frame(size), d.Legend()
 	out := make([]Map, len(d.years))
 	for i, y := range d.years {
-		m := Map{Year: y, Frame: f, Records: d.Atlas.In(y, f.Box())}
+		m := Map{Year: y, Frame: f, Records: d.Atlas.In(y, f.Box()), Roads: l.Roads}
+		if l.Cities {
+			m.Dots = d.dots(f, y)
+		}
 		_, m.Earlier = d.step(i, f, domain.Earlier)
 		_, m.Later = d.step(i, f, domain.Later)
-		if d.place != nil {
+		switch {
+		case d.city != noCityChosen:
+			m.Card = d.cityCard(y)
+		case d.place != nil:
 			m.Card = d.card(*d.place, y)
 		}
 		out[i] = m
@@ -146,12 +171,12 @@ func (d *Desk) card(p geography.Place, y domain.Year) *Card {
 		return &Card{Place: p, Name: NothingRecorded, Under: fmt.Sprintf(inYear, y)}
 	}
 	r := d.Atlas.Records[i]
-	return &Card{Place: p, Recorded: true, Record: i, Name: d.Atlas.States[r.State].Name, Under: Years(d.Atlas.StateSpan(r.State))}
+	return &Card{Place: p, Recorded: true, Record: i, Name: d.Atlas.States[r.State].Name, Under: Years(d.Atlas.StateSpan(r.State)), Topic: d.topic(i)}
 }
 
-// Topic is the title of the article about the state of a record: the one the
+// topic is the title of the article about the state of a record: the one the
 // source names, else the state's own name.
-func (d *Desk) Topic(record int) string {
+func (d *Desk) topic(record int) string {
 	r := d.Atlas.Records[record]
 	if r.Article != "" {
 		return r.Article
@@ -193,6 +218,7 @@ func (d *Desk) Compare(y domain.Year) bool {
 	if y == was {
 		return false
 	}
+	d.city = noCityChosen
 	d.years = []domain.Year{min(y, was), max(y, was)}
 	d.own = slices.Index(d.years, was)
 	return true
@@ -228,20 +254,25 @@ func (d *Desk) Drag(size, by image.Point) {
 	_ = d.save()
 }
 
-// Tap marks the spot at a pixel of map i and shows its card; the sea takes
-// the card away (FR-016, FR-017, FR-018).
-func (d *Desk) Tap(i int, size, at image.Point) {
+// Tap marks the spot at a pixel of map i and shows its card, that of a city
+// when its dot is there; the sea takes the card away (FR-016 to FR-018,
+// FR-047). dots are those drawn on it.
+func (d *Desk) Tap(i int, size, pixel image.Point, dots ...Dot) {
 	const half = 0.5 // the middle of the pixel
-	p := d.frame(size).Place(float64(at.X)+half, float64(at.Y)+half)
-	if _, held := d.Atlas.At(p, d.years[i]); !held && !d.Atlas.OnLand(p) {
-		d.place = nil
+	f := d.frame(size)
+	if c := at(dots, pixel); c >= 0 {
+		d.choose(c)
 		return
 	}
-	d.place = &p
+	d.Close()
+	p := f.Place(float64(pixel.X)+half, float64(pixel.Y)+half)
+	if _, held := d.Atlas.At(p, d.years[i]); held || d.Atlas.OnLand(p) {
+		d.place = &p
+	}
 }
 
 // Close takes the card away (FR-018).
-func (d *Desk) Close() { d.place = nil }
+func (d *Desk) Close() { d.place, d.city = nil, noCityChosen }
 
 // Place is the spot tapped; false when no card is showing.
 func (d *Desk) Place() (geography.Place, bool) {
@@ -255,7 +286,7 @@ func (d *Desk) Place() (geography.Place, bool) {
 // (FR-006).
 func (d *Desk) Pick(record int) {
 	p := d.Atlas.Inside(record)
-	d.place = &p
+	d.place, d.city = &p, noCityChosen
 }
 
 // Visit shows the map of y with the place tapped in its middle (FR-020).
@@ -308,6 +339,7 @@ func (d *Desk) remember(marks []Bookmark, note string) string {
 
 // ShowBookmark shows the map kept at i.
 func (d *Desk) ShowBookmark(i int) {
-	d.view, d.place = d.marks[i].View, nil
+	d.Close()
+	d.view = d.marks[i].View
 	d.Go(d.marks[i].Year)
 }

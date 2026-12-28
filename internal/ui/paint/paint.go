@@ -9,8 +9,10 @@ import (
 	"image"
 	"slices"
 
+	"remarkablepro-common/application/logging"
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
+	"remarkablepro-common/ui/album"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
@@ -45,13 +47,36 @@ type Painter struct {
 	reader  *screens.Painter
 	about   screens.About
 	atlas   *domain.Atlas
+	built   Built
+	album   *album.Album[shown]
+	near    whole       // the picture last looked at closer
 	icon    image.Image // the app's icon at the size it is drawn; nil for none
 }
 
-// New is a painter drawing atlas in g with fonts, for the app about describes.
-func New(g layout.Geometry, fonts *canvas.Fonts, about screens.About, atlas *domain.Atlas) *Painter {
+// Built is what is built in beside the borders: Picture reads an old map's
+// picture by its key, the small one for the list of them.
+type Built struct {
+	Layers  *domain.Layers
+	Picture func(key string, small bool) (image.Image, error)
+	Log     logging.Logger
+}
+
+// shown names one of the two pictures of an old map.
+type shown struct {
+	key   string
+	small bool
+}
+
+// pictured is how many pictures are held ready: two pages of the list with the
+// two sizes of the one looked at.
+const pictured = 18
+
+// New is a painter drawing atlas and what is built in beside it in g with
+// fonts, for the app about describes.
+func New(g layout.Geometry, fonts *canvas.Fonts, about screens.About, atlas *domain.Atlas, built Built) *Painter {
 	return &Painter{
-		g: g, fonts: fonts, about: about, atlas: atlas, icon: iconIn(fonts, about.Mark, g.Mark.Size()),
+		g: g, fonts: fonts, about: about, atlas: atlas, built: built, album: album.New(func(s shown) (image.Image, error) { return built.Picture(s.key, s.small) }, pictured, built.Log),
+		icon:    iconIn(fonts, about.Mark, g.Mark.Size()),
 		screens: screens.NewPainter(g.Geometry, fonts), reader: screens.NewPainter(g.Reader, fonts),
 	}
 }

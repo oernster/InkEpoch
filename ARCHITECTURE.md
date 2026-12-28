@@ -4,7 +4,9 @@ The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screen
 are [LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) and
 [LAYOUT-PLACE-MOCKUP.svg](LAYOUT-PLACE-MOCKUP.svg) in landscape,
 [PORTRAIT-MOCKUP.svg](PORTRAIT-MOCKUP.svg) and
-[PORTRAIT-PLACE-MOCKUP.svg](PORTRAIT-PLACE-MOCKUP.svg) in portrait.
+[PORTRAIT-PLACE-MOCKUP.svg](PORTRAIT-PLACE-MOCKUP.svg) in portrait. The layers and
+the pages beside the map each have a `LAYOUT-…-MOCKUP.svg` and a
+`PORTRAIT-…-MOCKUP.svg` of their own.
 
 ## 1. Invariants
 
@@ -17,10 +19,13 @@ are [LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) and
 | I-5 | No Go file over 400 lines; none in the 381 to 399 band | the same guard |
 | I-6 | The borders are made only from the source files whose SHA-256 is written in `cmd/packborders` | `internal/infrastructure/sources/sources_test.go` (`TestABadSourceIsRefused`) |
 | I-7 | Neighbours that share a border in the source share it on the map | `internal/infrastructure/borders/borders_test.go` (`TestTheBordersDoNotOverlap`), `sources_test.go` |
-| I-8 | Nothing is fetched until the reader asks for an article | `internal/ui/app/reading_test.go` (`TestReadingAboutAState`) |
+| I-8 | Nothing is fetched until the reader asks for an article or a sharper old map | `internal/ui/app/reading_test.go` (`TestReadingAboutAState`), `pages_test.go` (`TestAnOldMap`) |
 | I-9 | An article that comes once the reader has moved on never takes the screen | `reading_test.go` (`TestAnArticleComesLate`) |
 | I-10 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `reading_test.go` (`TestAFaultIsAScreen`) |
 | I-11 | Every screen draws exactly as its golden image; no worded label is wider than its place | `cmd/screenshot/main_test.go`, `internal/ui/paint/paint_test.go` |
+| I-12 | No figure of a city is made up; none is shown without its own year | `internal/infrastructure/sources/layers_test.go` (`TestTheFiguresAreTheSources`), `internal/application/pages_test.go` (`TestACitysCard`) |
+| I-13 | No page of the real data cuts a word, in either layout | `tests/fit/fit_test.go` |
+| I-14 | Cities, roads, sentences and pictures come only from sources whose SHA-256 or revision is written here | `sources/layers_test.go` (`TestABadFileOfFiguresIsRefused`, `TestABadFileOfRoadsIsRefused`), `cmd/packpages/main_test.go` |
 
 ## 2. Layers
 
@@ -28,30 +33,42 @@ are [LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) and
 internal/domain             the rules: Year (no year 0) and the timeline; Source and
                             Atlas (states, records and their borders), who is at a
                             place, a place over time, the nearest change in view,
-                            finding by letters; World, the part of it the map has
+                            finding by letters; World, the part of it the map has;
+                            Layers: cities with their figures, sets of roads, voyages
+                            and old maps
 internal/application        what the app does: Desk (the years, the view, the card,
-                            the bookmarks; saved at every change), Pad, the lists and
-                            every word a page shows
+                            the layers, the bookmarks; saved at every change), Pad,
+                            the lists, the keys, the voyages, the old maps, the closer
+                            look and every word a page shows
 internal/infrastructure/
   borders                   the borders built in and the one format they are written
                             and read in
-  sources                   the published files made into those borders: the grid, the
-                            groups left out, the colours
+  packed                    the cities, the roads, the voyages and the old maps built in,
+                            with the formats they are written and read in
+  sources                   the published files made into what is built in: the grid, the
+                            groups left out, the colours; the figures kept, the lines
+                            simplified, the sea lanes thinned; the credits
 internal/ui/
   theme                     the greys of the map, beside the shared hues
   layout                    where everything sits in each layout; the type sizes
-  paint                     the map, two maps, the card, the names, the lists, the
-                            search, the number pad and the article
+  paint                     the map with what lies on it and its key, two maps, the
+                            card, the names, the lists, the search, the number pad and
+                            the article; the pages of their own: Layers, a city's
+                            figures, voyages, old maps
   app                       the run loop
   shot                      one of each screen in both layouts
 cmd/inkepoch                the composition root
 cmd/packborders             makes borders.bin from the published sources
+cmd/packlayers              makes cities.bin and roads.bin from theirs
+cmd/packpages               holds each sentence to its article, makes the old maps'
+                            pictures and writes SOURCES.md
 cmd/genicon                 the launcher icon, from assets/app-icon.png
 cmd/screenshot              writes the screens as pictures; holds the golden images
 files.go                    the files built in from the repository's root
 appload/                    the AppLoad manifest
 testkit/                    the small made-up world the tests share
 tests/structural            the shared guards over this tree
+tests/fit                   every page of the real data laid out in both layouts
 tests/speed                 the maps timed, run on the tablet
 ```
 
@@ -83,7 +100,30 @@ The shared `ui/plot` splits the filling into bands across the processor's cores,
 to whole pixels, since the black outline over it hides the edge; only the
 outline is smoothed.
 
-### 3.3 The loop
+### 3.3 What lies on a map
+
+`Desk.Legend` answers what the key says and `MapPage` how tall it is; the map gives
+up that much of its height. The largest cities take their places first, then the
+states' names, then the other cities from the largest down: a dot that would touch
+something waits for a closer look. The painter hands back the dots it drew, since
+only those can be tapped. With roads on, the land is grey and the states' borders
+black, so that a line's colour means what the key says.
+
+A sea lane that runs within 0.1 of a degree of a longer one is drawn once, by
+`sources`, before it is built in. What remains crowded shows only closer in, as the
+smaller roads do.
+
+The pages beside the map are drawn on a `sheet`, which keeps what a tap on each
+part means and every word that had no room; the test of the real data finds that
+list empty.
+
+### 3.4 An old map
+
+Two sizes of each are built in, one for the list and one for its page. Look closer
+asks for the larger copy at Wikimedia Commons beside the loop and
+keeps it; one over 8 MiB is refused. Until it comes, else where it cannot be had, the built-in one is enlarged.
+
+### 3.5 The loop
 
 One goroutine, `app.Run`, owns the desk and the screen. The map is at the bottom;
 the number pad, the search, the lists and an article open over it. A drag on the
@@ -93,13 +133,13 @@ slides on a button still presses it.
 An article is fetched beside the loop, the tablet held awake until it ends.
 Asking for another gives the first up.
 
-### 3.4 What is kept
+### 3.6 What is kept
 
 | File | Holds |
 |---|---|
-| `~/.config/inkepoch/state.json` | the last year and view, the bookmarks |
+| `~/.config/inkepoch/state.json` | the last year and view, the layers on, the bookmarks |
 | `~/.cache/inkepoch/articles/` | one file an article, with an index |
-| `~/.cache/inkepoch/pictures/` | each picture as fetched |
+| `~/.cache/inkepoch/pictures/` | each picture as fetched, sharper old maps among them |
 
 Every file is written whole or not at all. Nothing is ever removed to save space.
 
@@ -108,7 +148,9 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | Shared piece | Used for |
 |---|---|
 | `domain/article`, `application/reading`, `infrastructure/shelf`, `ui/reader` | fetching, keeping and showing a Wikipedia article |
-| `domain/geography`, `infrastructure/rings`, `ui/plot` | the grid, the rings, who is at a place, the view; the borders' rings in their file and out of the sources; filling, outlining, names, the mark |
+| `domain/geography`, `infrastructure/rings`, `ui/plot` | the grid, the rings, who is at a place, the view; the borders' rings in their file and out of the sources; filling, outlining, open lines, names, the mark |
+| `domain/cited`, `domain/passage`, `infrastructure/sources`, `freepicture`, `ui/album` | sentences and pictures with who they are from; holding them to their sources; pictures made to fit |
+| `ui/spots` | what a tap on a page of its own means |
 | `domain/letters`, `ui/keys` | finding by the first letters of a word; the keys on the glass |
 | `infrastructure/packing`, `pinned` | the format the borders are kept in; checking each source's SHA-256 |
 | `infrastructure/launch`, `statefile`, `awake`, `genicon` | the start, the state file, staying awake while fetching, the launcher icon |
@@ -128,6 +170,9 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | Colours | one a state for all time | the best colours for each year | an empire keeps its colour as the years pass; 14 of 6,258 pairs of neighbours share one |
 | Stepping | to the next year in which the map in view changes | year by year | most years change nothing on screen |
 | Unrecorded land | grey, said in words | left blank, borders guessed | a gap in the source is not an empty land |
+| Figures of cities | the last one stated, with its year | a line drawn between two | nobody counted the years between |
+| Roads | grey land beneath them | lines over the states' colours | a red road over a red empire cannot be seen; the pure hues leave no spare one |
+| Old maps | built in at the size of a page | fetched when asked for | 24 MB more in the binary; every one opens with no network |
 | Drawing | shapes filled a row at a time in bands | a general drawing library | the slowest map timed on the tablet took 1.26 seconds, against a limit of 2 |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;

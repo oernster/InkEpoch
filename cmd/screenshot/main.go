@@ -16,6 +16,8 @@ import (
 
 	"inkepoch"
 	"inkepoch/internal/infrastructure/borders"
+	"inkepoch/internal/infrastructure/packed"
+	"inkepoch/internal/ui/paint"
 	"inkepoch/internal/ui/shot"
 )
 
@@ -31,5 +33,9 @@ func draw() ([]shots.Shot, error) {
 	if err != nil {
 		return nil, err
 	}
-	return shot.Draw(atlas, about, log.Default())
+	layers, err := packed.Load()
+	if err != nil {
+		return nil, err
+	}
+	return shot.Draw(atlas, paint.Built{Layers: layers, Picture: packed.Picture, Log: log.Default()}, about)
 }

@@ -2,6 +2,7 @@ package application
 
 import (
 	"fmt"
+	"image"
 	"strconv"
 
 	"remarkablepro-common/domain/letters"
@@ -25,25 +26,20 @@ const (
 	spanForm     = "%s to %s"
 	countForm    = "%d on this map"
 	largestForm  = "Largest: %s"
-	notFoundForm = "No state has a word starting with %s."
+	notFoundForm = "No state or city has a word starting with %s."
+	cityForm     = "City, %s"
 )
 
 // Titles of the screens opened over the map.
 const (
 	YearTitle      = "Go to a year"
 	CompareTitle   = "Compare with which year?"
-	FindTitle      = "Find a state"
+	FindTitle      = "Find a state or a city"
 	BookmarksTitle = "Bookmarks"
 	PlaceTitle     = "This place over time"
 	KeepLabel      = "Keep this map"
 	NoBookmarks    = "No maps are kept yet."
 )
-
-// The credits every map carries (FR-011, FR-002).
-var MapCredits = []string{
-	"Borders: Cliopatria (Seshat project), CC BY 4.0, simplified.",
-	"Coasts: Natural Earth, as they are today. Grey: nothing recorded.",
-}
 
 // Subtitle is the line under the app's name on the map page and on About.
 const Subtitle = "Explore the world through the ages"
@@ -67,9 +63,11 @@ func Entered(typed, types string, deletes bool) string {
 	return letters.Entered(typed, types, deletes, mostLetters)
 }
 
-// Row is a line of a list: Hue colours its square, none when it is NoHue.
+// Row is a line of a list: Hue colours its square, none when it is NoHue. A
+// City has a dot in its place.
 type Row struct {
 	Hue         int
+	City        bool
 	Name, Under string
 	// Removable rows carry a cross.
 	Removable bool
@@ -115,18 +113,42 @@ func (d *Desk) BookmarkList() List {
 	return l
 }
 
-// FindList is the states typed finds, with the number of each (FR-027,
-// FR-028).
-func (d *Desk) FindList(typed string) (List, []int) {
+// Found is what a row of the search leads to: a state, else a city, by number.
+type Found struct {
+	City bool
+	Of   int
+}
+
+// FindList is the states, then the cities, that typed finds with what each
+// leads to (FR-027, FR-028, FR-052). A city whose article goes by another name
+// than its own is listed by that: more than one is called London.
+func (d *Desk) FindList(typed string) (List, []Found) {
 	l := List{Title: FindTitle}
-	found := d.Atlas.Find(typed)
+	var found []Found
+	for _, i := range d.Atlas.Find(typed) {
+		l.Rows = append(l.Rows, Row{Hue: d.Atlas.States[i].Hue, Name: d.Atlas.States[i].Name, Under: Years(d.Atlas.StateSpan(i))})
+		found = append(found, Found{Of: i})
+	}
+	for _, i := range d.Layers.Find(typed) {
+		c := d.Layers.Cities[i]
+		span := domain.Span{From: c.Figures[0].Year, To: c.Figures[len(c.Figures)-1].Year}
+		l.Rows = append(l.Rows, Row{Hue: NoHue, City: true, Name: c.Article, Under: fmt.Sprintf(cityForm, Years(span))})
+		found = append(found, Found{City: true, Of: i})
+	}
 	if len(found) == 0 && typed != "" {
 		l.Empty = fmt.Sprintf(notFoundForm, typed)
 	}
-	for _, i := range found {
-		l.Rows = append(l.Rows, Row{Hue: d.Atlas.States[i].Hue, Name: d.Atlas.States[i].Name, Under: Years(d.Atlas.StateSpan(i))})
-	}
 	return l, found
+}
+
+// Show shows what a row of the search leads to (FR-029, FR-052). size is that
+// of a single map.
+func (d *Desk) Show(f Found, size image.Point) {
+	if f.City {
+		d.ShowCity(f.Of)
+		return
+	}
+	d.ShowState(f.Of, size)
 }
 
 // Pad is the number pad for a year: what it asks, the digits typed so far

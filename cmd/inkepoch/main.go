@@ -21,6 +21,7 @@ import (
 	"inkepoch"
 	"inkepoch/internal/application"
 	"inkepoch/internal/infrastructure/borders"
+	"inkepoch/internal/infrastructure/packed"
 	"inkepoch/internal/ui/app"
 	"inkepoch/internal/ui/layout"
 	"inkepoch/internal/ui/paint"
@@ -65,16 +66,23 @@ func run() int {
 		return 1
 	}
 
+	layers, err := packed.Load()
+	if err != nil {
+		log.Printf("layers: %v", err)
+		return 1
+	}
+	built := paint.Built{Layers: layers, Picture: packed.Picture, Log: log}
+
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
 	app.New(app.Deps{
-		Desk:  application.Open(atlas, statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat), log),
+		Desk:  application.Open(atlas, layers, statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat), log),
 		Stock: shelf.Open(session.Cache, inkepoch.Agent(), log),
 		Has:   paint.Has(fonts),
 		Log:   log,
 		Painters: app.Painters{
-			Landscape: paint.New(layout.Landscape, fonts, info.About, atlas),
-			Portrait:  paint.New(layout.Portrait, fonts, info.About, atlas),
+			Landscape: paint.New(layout.Landscape, fonts, info.About, atlas, built),
+			Portrait:  paint.New(layout.Portrait, fonts, info.About, atlas, built),
 		},
 		Screen: session.Screen,
 		After:  time.After,

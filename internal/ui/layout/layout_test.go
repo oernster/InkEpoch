@@ -1,6 +1,7 @@
 package layout
 
 import (
+	"fmt"
 	"image"
 	"testing"
 
@@ -41,9 +42,9 @@ func TestTheMapPagesPartsStayApart(t *testing.T) {
 			pair = append(pair, p.Map, p.Earlier, p.Later)
 		}
 		apart(t, name+" compared", page, pair...)
-		for _, p := range append(g.Panels(1), g.Panels(len(g.Pair))...) {
+		for _, p := range append([]Panel{g.Single}, g.Pair[:]...) {
 			var buttons []image.Rectangle
-			for i := range MapButtons {
+			for i := range p.Buttons {
 				buttons = append(buttons, p.Button(i))
 			}
 			c := p.CardParts()
@@ -62,6 +63,55 @@ func TestTheMapPagesPartsStayApart(t *testing.T) {
 	}
 	if len(Portrait.Largest.Rows) != domain.Largest {
 		t.Errorf("portrait lists %d states", len(Portrait.Largest.Rows))
+	}
+}
+
+// FR-044, FR-055: nor with a key of any height and any card; the map gives up
+// no more than the key needs.
+func TestThePartsOfAMapWithAKeyStayApart(t *testing.T) {
+	t.Parallel()
+	const tallest, letters = 420, 24
+	for _, g := range both {
+		page := image.Rect(0, 0, g.Width, g.CreditLines(2)[0]-letters)
+		for tall := 0; tall <= tallest; tall += 30 {
+			for shows := NoCard; shows <= CityCard; shows++ {
+				name := fmt.Sprintf("%s, a key of %d, card %d", g.Layout, tall, shows)
+				p := g.Page(tall, shows)
+				line := image.Rect(0, g.Timeline.Top, g.Width, g.Timeline.Top+timelineH)
+				parts := []image.Rectangle{p.Map, line, p.Earlier, p.Later}
+				if tall > 0 {
+					parts = append(parts, image.Rect(p.Key.X, p.Key.Y, p.Key.X+g.KeyWidth(), p.Key.Y+tall))
+				}
+				if shows == NoCard {
+					parts = append(parts, p.Largest.Rows...)
+				} else if !g.wide() {
+					parts = append(parts, p.Card)
+				}
+				apart(t, name, page, parts...)
+				if p.Map.Dy() < g.Single.Map.Dy()/2 {
+					t.Errorf("%s: the map is %d high", name, p.Map.Dy())
+				}
+				if shows == NoCard {
+					continue
+				}
+				c := p.CardParts()
+				inside := []image.Rectangle{c.Close, c.Read, c.History}
+				if shows == CityCard {
+					dot := image.Rectangle{Min: c.Dot, Max: c.Dot}.Inset(-24)
+					inside = append(inside, c.Figures, dot, image.Rect(c.Says.X, c.Says.Y-SaysPx, c.UnderRight, c.Says.Y))
+				}
+				apart(t, name+", its card", p.Card, inside...)
+				if want := p.Buttons + 1; len(p.Taken()) != want {
+					t.Errorf("%s: %d places are taken, want %d", name, len(p.Taken()), want)
+				}
+			}
+		}
+	}
+	if n := len(Landscape.Page(100, NoCard).Taken()); n != MapButtons {
+		t.Errorf("without a card %d places are taken", n)
+	}
+	if len(Landscape.CreditLines(1)) != 1 || len(Portrait.CreditLines(1)) != 1 {
+		t.Error("one line of credits has no one place")
 	}
 }
 
@@ -145,7 +195,7 @@ func TestNoTextIsTooSmall(t *testing.T) {
 			t.Errorf("text of %d px", px)
 		}
 	}
-	for _, px := range []int{WorldPx, StopPx, CreditPx, NameLeast} {
+	for _, px := range []int{WorldPx, StopPx, CreditPx, NameLeast, KeyPx, CardPx, SaysPx, TagPx} {
 		if px < least {
 			t.Errorf("small text of %d px", px)
 		}

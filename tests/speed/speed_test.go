@@ -16,6 +16,7 @@ import (
 	"inkepoch/internal/application"
 	"inkepoch/internal/domain"
 	"inkepoch/internal/infrastructure/borders"
+	"inkepoch/internal/infrastructure/packed"
 	"inkepoch/internal/ui/layout"
 	"inkepoch/internal/ui/paint"
 )
@@ -39,7 +40,13 @@ var (
 	}
 )
 
-// NFR-SPEED-001: from a tap to the frame handed to AppLoad.
+// The layers on: none, each and both (NFR-SPEED-002).
+var timedLayers = []struct {
+	name string
+	on   []int
+}{{"", nil}, {"+cities", []int{0}}, {"+roads", []int{1}}, {"+both", []int{0, 1}}}
+
+// NFR-SPEED-001, NFR-SPEED-002: from a tap to the frame handed to AppLoad.
 func BenchmarkMaps(b *testing.B) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
@@ -49,29 +56,45 @@ func BenchmarkMaps(b *testing.B) {
 	if err != nil {
 		b.Fatal(err)
 	}
+	layers, err := packed.Load()
+	if err != nil {
+		b.Fatal(err)
+	}
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
 	surface := make([]byte, qtfb.Bytes(size))
+	time := func(b *testing.B, name string, turn qtfb.Turn, draw func() *image.RGBA) {
+		b.Run(name, func(b *testing.B) {
+			for b.Loop() {
+				if err := qtfb.Pack(surface, draw(), size, turn); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
 	for turn, g := range map[qtfb.Turn]layout.Geometry{qtfb.TurnNone: layout.Portrait, qtfb.TurnLeft: layout.Landscape} {
-		p := paint.New(g, fonts, screens.About{}, atlas)
+		p := paint.New(g, fonts, screens.About{}, atlas, paint.Built{Layers: layers, Picture: packed.Picture, Log: log.Default()})
 		for _, v := range timedViews {
 			for _, year := range timedYears {
-				d := application.Open(atlas, opened{application.State{Year: year, View: v.view}}, log.Default())
-				b.Run(fmt.Sprintf("%s/%s/%d", g.Layout, v.name, year), func(b *testing.B) {
-					for b.Loop() {
-						frame := p.Maps(d.Maps(g.Single.Map.Size()), true, true)
-						if err := qtfb.Pack(surface, frame, size, turn); err != nil {
-							b.Fatal(err)
-						}
+				for _, l := range timedLayers {
+					d := application.Open(atlas, layers, opened{application.State{Year: year, View: v.view}}, log.Default())
+					for _, layer := range l.on {
+						d.Set(layer, true)
 					}
-				})
+					time(b, fmt.Sprintf("%s/%s/%d%s", g.Layout, v.name, year, l.name), turn, func() *image.RGBA { frame, _ := p.Alone(d); return frame })
+				}
 			}
 		}
+		d := application.Open(atlas, layers, opened{}, log.Default())
+		time(b, string(g.Layout)+"/voyage", turn, func() *image.RGBA { return p.Voyage(d.Journey(1, 0), "").Frame })
 	}
 }
 
 // NFR-START-001: what is read before the first map.
 func BenchmarkLoad(b *testing.B) {
 	for b.Loop() {
+		if _, err := packed.Load(); err != nil {
+			b.Fatal(err)
+		}
 		if _, err := borders.Load(); err != nil {
 			b.Fatal(err)
 		}

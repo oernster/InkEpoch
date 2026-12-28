@@ -50,6 +50,18 @@ func (y Year) Before() Year {
 	return y - 1
 }
 
+// Since is how many years y is after o, negative when it is before.
+func (y Year) Since(o Year) int {
+	n := int(y - o)
+	switch {
+	case y > 0 && o < 0:
+		return n - 1
+	case y < 0 && o > 0:
+		return n + 1
+	}
+	return n
+}
+
 // String is y as the page gives it: "117 CE", "31 BCE".
 func (y Year) String() string {
 	if y < 0 {

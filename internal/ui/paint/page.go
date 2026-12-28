@@ -2,8 +2,8 @@ package paint
 
 import (
 	"image"
+	"image/color"
 	"slices"
-	"strings"
 
 	"remarkablepro-common/domain/text"
 	"remarkablepro-common/ui/canvas"
@@ -21,29 +21,41 @@ const (
 	closerLabel  = "+"
 	furtherLabel = "\u2212"
 	worldLabel   = "World"
-	readLabel    = "Read about it"
 	historyLabel = "This place over time"
-	largestTitle = "Largest on this map"
+	layersLabel  = "Layers"
+	figuresLabel = "Its figures"
+	largestTitle = "Largest states on this map"
 )
 
 // Credits are what About says the atlas ships from others (FR-033).
 var Credits = []screens.Credit{
 	{Project: "Borders: Cliopatria, one research project's account", Terms: "Seshat project; CC BY 4.0, simplified; creativecommons.org/licenses/by/4.0"},
 	{Project: "Coasts: Natural Earth", Terms: "Public domain"},
+	{Project: "City figures: Chandler; Modelski; Reba and others, 2016", Terms: "CC BY 4.0, simplified"},
+	{Project: "City figures: Eltjo Buringh, 2021", Terms: "CC0"},
+	{Project: "Roman roads: Itiner-e", Terms: "CC BY 4.0, simplified; itiner-e.org"},
+	{Project: "Roads of the Islamic lands: al-Thurayyā, after Cornu's atlas", Terms: "CC BY 4.0, simplified; althurayya.github.io"},
+	{Project: "Roads of northern Europe: Viabundus 2.1", Terms: "CC BY 4.0, simplified; viabundus.eu"},
+	{Project: "Voyages, places and words: Wikipedia", Terms: "CC BY-SA 4.0; creativecommons.org/licenses/by-sa/4.0"},
+	{Project: "Old maps: Wikimedia Commons", Terms: "each credited on its page"},
 }
 
 // Maps draws the map page: one map with its card, its timeline and in portrait
 // its largest states; else two compared (FR-001 to FR-006, FR-011, FR-014,
-// FR-024). closer and further say whether + and − lead anywhere.
-func (p *Painter) Maps(maps []application.Map, closer, further bool) *image.RGBA {
+// FR-024), under one map, whose parts are where page says, the key l (FR-044,
+// FR-055). leads is what Leads says. It answers the cities
+// drawn on that map.
+func (p *Painter) Maps(maps []application.Map, page layout.MapPage, l application.Legend, leads [layout.MapButtons]bool) (img *image.RGBA, dots []application.Dot) {
 	c := p.newFrame()
-	panels := p.g.Panels(len(maps))
-	for i, m := range maps {
-		p.panel(c, panels[i], m)
-	}
-	p.mapButtons(c, panels[len(panels)-1], closer, further)
-	credits := p.g.PairCredits
 	alone := len(maps) == 1
+	panels := p.g.Pair[:]
+	if alone {
+		panels = []layout.Panel{page.Panel}
+	}
+	for i, m := range maps {
+		dots = p.panel(c, panels[i], page, m)
+	}
+	p.mapButtons(c, panels[len(panels)-1], leads)
 	if alone {
 		m := maps[0]
 		if p.icon != nil {
@@ -53,23 +65,27 @@ func (p *Painter) Maps(maps []application.Map, closer, further bool) *image.RGBA
 		c.StyledText(application.Subtitle, p.g.Tag.X, p.g.Tag.Y, layout.TagPx, canvas.SerifItalic, theme.Black, canvas.Middle)
 		c.Text(application.Count(m), p.g.Count.X, p.g.Count.Y, layout.ReadPx, false, theme.Black, canvas.Middle)
 		p.timeline(c, m.Year)
-		if m.Card == nil {
-			p.largest(c, m)
+		p.key(c, page.Key, m.Frame.Zoom, len(dots), len(m.Dots), l)
+		if m.Card == nil && m.Roads == nil {
+			p.largest(c, m, page.Largest)
 		}
-		credits = p.g.Credits
 	}
-	p.credits(c, credits)
+	p.credits(c, application.Credits(l, p.g.Width > p.g.Height))
 	p.foot(c, screens.NoControl, !alone)
-	return c.Img
+	return c.Img, dots
 }
 
-// panel draws a map in its place with its year, its arrows and its card.
-func (p *Painter) panel(c canvas.Canvas, pn layout.Panel, m application.Map) {
-	keep := []image.Rectangle{}
-	if m.Card != nil {
+// panel draws a map in its place with its year, its arrows and its card; it
+// answers the cities drawn.
+func (p *Painter) panel(c canvas.Canvas, pn layout.Panel, page layout.MapPage, m application.Map) (dots []application.Dot) {
+	keep := page.Taken()
+	for i := range keep {
+		keep[i] = keep[i].Add(pn.Map.Min)
+	}
+	if m.Card != nil && len(keep) == 0 { // two maps compared
 		keep = append(keep, pn.Card)
 	}
-	p.chart(c, pn, m, keep)
+	dots = p.chart(c, pn, m, keep)
 	c.Panel(pn.Map, 0, ruleWidth, nil, theme.Black)
 	c.Text(m.Year.String(), pn.Year.X, pn.Year.Y, pn.YearPx, true, theme.Black, canvas.Middle)
 	screens.Arrow(c, pn.Earlier, -1, m.Earlier)
@@ -77,22 +93,34 @@ func (p *Painter) panel(c canvas.Canvas, pn layout.Panel, m application.Map) {
 	if m.Card != nil {
 		p.card(c, pn, *m.Card)
 	}
+	return dots
 }
 
-func (p *Painter) mapButtons(c canvas.Canvas, pn layout.Panel, closer, further bool) {
+func (p *Painter) mapButtons(c canvas.Canvas, pn layout.Panel, leads [layout.MapButtons]bool) {
+	const signDrop, wordDrop = 84, 70
 	for i, b := range []struct {
-		label string
-		px    int
-		drop  int
-		leads bool
+		label    string
+		px, drop int
 	}{
-		layout.Closer:  {closerLabel, layout.SignPx, 84, closer},
-		layout.Further: {furtherLabel, layout.SignPx, 84, further},
-		layout.World:   {worldLabel, layout.WorldPx, 70, true},
-	} {
+		layout.Closer:  {closerLabel, layout.SignPx, signDrop},
+		layout.Further: {furtherLabel, layout.SignPx, signDrop},
+		layout.World:   {worldLabel, layout.WorldPx, wordDrop},
+		layout.Layers:  {layersLabel, layout.NameLeast, wordDrop},
+	}[:pn.Buttons] {
 		r := pn.Button(i)
-		c.Panel(r, 0, screens.ButtonEdge, theme.White, screens.InkOf(b.leads))
-		c.Text(b.label, r.Min.X+r.Dx()/2, r.Min.Y+b.drop, b.px, true, screens.InkOf(b.leads), canvas.Middle)
+		ground, ink := color.Color(theme.White), screens.InkOf(leads[i])
+		if i == layout.Layers {
+			ink = theme.Black
+			if leads[i] {
+				ground, ink = theme.Black, theme.White
+			}
+		}
+		edge := ink
+		if ground == theme.Black {
+			edge = theme.Black
+		}
+		c.Panel(r, 0, screens.ButtonEdge, ground, edge)
+		c.Text(b.label, r.Min.X+r.Dx()/2, r.Min.Y+b.drop, b.px, true, ink, canvas.Middle)
 	}
 }
 
@@ -101,33 +129,47 @@ func swatch(c canvas.Canvas, r image.Rectangle, hue int) {
 	c.Panel(r, 0, ruleWidth, theme.Hue(hue), theme.Black)
 }
 
-// card draws the card of the place tapped (FR-016, FR-017).
+// card draws the card of the place tapped (FR-016, FR-017), else of the city
+// (FR-047).
 func (p *Painter) card(c canvas.Canvas, pn layout.Panel, card application.Card) {
 	const crossUp, reach = 6, 22
 	at := pn.CardParts()
 	screens.Boxed(c, pn.Card, cardWidth)
 	name, under := at.Name, at.Under
-	if card.Recorded {
+	px := layout.ReadPx
+	switch {
+	case card.City:
+		px = layout.CardPx
+		if card.Radius > 0 {
+			dot(c, at.Dot, card.Radius, card.Hollow)
+		}
+		screens.Button(c, at.Figures, figuresLabel, px)
+		room := at.UnderRight - at.Says.X
+		small := largest(c, card.Says, room, layout.SaysPx, layout.KeyPx, canvas.Sans)
+		c.Text(text.FitWords(card.Says, c.Fits(room, small, false)), at.Says.X, at.Says.Y, small, false, theme.Black, canvas.Start)
+	case card.Recorded:
 		swatch(c, at.Swatch, p.atlas.States[p.atlas.Records[card.Record].State].Hue)
-		screens.Button(c, at.Read, readLabel, layout.ReadPx)
-	} else {
+	default:
 		name.X, under.X = at.Swatch.Min.X, at.Swatch.Min.X
+	}
+	if card.Topic != "" {
+		screens.Button(c, at.Read, application.ReadLabel, px)
 	}
 	c.Text(text.FitWords(card.Name, c.Fits(at.NameRight-name.X, layout.TitlePx, true)), name.X, name.Y, layout.TitlePx, true, theme.Black, canvas.Start)
 	c.Text(text.FitWords(card.Under, c.Fits(at.UnderRight-under.X, layout.ReadPx, false)), under.X, under.Y, layout.ReadPx, false, theme.Black, canvas.Start)
-	screens.Button(c, at.History, historyLabel, layout.ReadPx)
+	screens.Button(c, at.History, historyLabel, px)
 	mid := at.Close.Min.Add(at.Close.Size().Div(2))
 	screens.Cross(c, float64(mid.X), float64(mid.Y+crossUp), reach)
 }
 
 // largest lists the largest states on the map under it (FR-006).
-func (p *Painter) largest(c canvas.Canvas, m application.Map) {
+func (p *Painter) largest(c canvas.Canvas, m application.Map, at layout.Largest) {
 	const side, nameX, nameDrop = 58, 80, 48
-	rows := p.g.Largest.Rows
+	rows := at.Rows
 	if len(rows) == 0 {
 		return
 	}
-	c.Text(largestTitle, layout.Margin, p.g.Largest.TitleY, layout.TitlePx, true, theme.Black, canvas.Start)
+	c.Text(largestTitle, layout.Margin, at.TitleY, layout.TitlePx, true, theme.Black, canvas.Start)
 	for i, record := range m.Records[:min(len(m.Records), len(rows))] {
 		r, st := rows[i], p.atlas.States[p.atlas.Records[record].State]
 		swatch(c, screens.Rect(r.Min.X, r.Min.Y, side, side), st.Hue)
@@ -173,14 +215,15 @@ func (p *Painter) starts() []domain.Year {
 	return slices.Compact(out)
 }
 
-// credits writes the map's credit on the baselines at ys: both lines on one
-// when there is one (FR-011).
-func (p *Painter) credits(c canvas.Canvas, ys []int) {
-	said := application.MapCredits
-	if len(ys) == 1 {
-		said = []string{strings.Join(said, " ")}
-	}
-	for i, y := range ys {
-		c.Text(said[i], p.g.Width/2, y, layout.CreditPx, false, theme.Black, canvas.Middle)
+// credits writes the credits of a page over its foot, a little smaller where
+// they need it (FR-011).
+func (p *Painter) credits(c canvas.Canvas, said []string) {
+	const edge = 20
+	for i, y := range p.g.CreditLines(len(said)) {
+		px := layout.CreditPx
+		for px > layout.NameLeast && c.TextWidth(said[i], px, false) > p.g.Width-edge-edge {
+			px--
+		}
+		c.Text(said[i], p.g.Width/2, y, px, false, theme.Black, canvas.Middle)
 	}
 }

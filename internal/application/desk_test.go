@@ -41,7 +41,7 @@ func (m *memory) Write(s State) error {
 
 func desk(m *memory) (*Desk, *logLines) {
 	log := &logLines{}
-	return Open(testkit.World(), m, log), log
+	return Open(testkit.World(), testkit.Layers(), m, log), log
 }
 
 // pixel is where a place is on the map showing.
@@ -160,7 +160,7 @@ func TestThePlacesList(t *testing.T) {
 	d.Pick(1)
 	d.Zoom(size, 1)
 	l, years := d.PlaceList()
-	want := []Row{{NoHue, "nothing recorded", "3400 BCE to 199 CE", false}, {5, "Birch Kingdom", "200 CE to 1300 CE", false}, {NoHue, "nothing recorded", "1301 CE to 2024 CE", false}}
+	want := []Row{{Hue: NoHue, Name: "nothing recorded", Under: "3400 BCE to 199 CE"}, {Hue: 5, Name: "Birch Kingdom", Under: "200 CE to 1300 CE"}, {Hue: NoHue, Name: "nothing recorded", Under: "1301 CE to 2024 CE"}}
 	if !slices.Equal(l.Rows, want) || !slices.Equal(years, []domain.Year{domain.FirstYear, 200, 1301}) {
 		t.Errorf("rows %+v, years %v", l.Rows, years)
 	}
@@ -211,16 +211,16 @@ func TestFindingAState(t *testing.T) {
 	t.Parallel()
 	d, _ := desk(&memory{})
 	l, found := d.FindList("king")
-	if !slices.Equal(found, []int{1}) || l.Rows[0] != (Row{5, "Birch Kingdom", "200 CE to 1300 CE", false}) || l.Empty != "" {
+	if !slices.Equal(found, []Found{{Of: 1}}) || l.Rows[0] != (Row{Hue: 5, Name: "Birch Kingdom", Under: "200 CE to 1300 CE"}) || l.Empty != "" {
 		t.Errorf("found %v, %+v", found, l)
 	}
-	if l, _ := d.FindList("zzz"); l.Empty != "No state has a word starting with zzz." {
+	if l, _ := d.FindList("zzz"); l.Empty != "No state or city has a word starting with zzz." {
 		t.Errorf("nothing found says %q", l.Empty)
 	}
 	if l, _ := d.FindList(""); l.Empty != "" || len(l.Rows) != 0 {
 		t.Errorf("nothing typed gives %+v", l)
 	}
-	d.ShowState(1, size)
+	d.Show(Found{Of: 1}, size)
 	m := d.Maps(size)[0]
 	if m.Year != 200 || !m.Frame.Box().Holds(d.Atlas.RecordBox(1)) || m.Card == nil || m.Card.Record != 1 {
 		t.Errorf("shown as %+v", m)
@@ -243,7 +243,7 @@ func TestBookmarks(t *testing.T) {
 		t.Errorf("keeping says %q", note)
 	}
 	d, _ = desk(m)
-	want := []Row{{NoHue, "1279 CE", "Largest: Ash", true}, {NoHue, "50 CE", "Largest: no state on it", true}}
+	want := []Row{{Hue: NoHue, Name: "1279 CE", Under: "Largest: Ash", Removable: true}, {Hue: NoHue, Name: "50 CE", Under: "Largest: no state on it", Removable: true}}
 	if l := d.BookmarkList(); !slices.Equal(l.Rows, want) || len(d.Bookmarks()) != 2 {
 		t.Errorf("after a restart %+v", l.Rows)
 	}
@@ -317,7 +317,7 @@ func TestTheSearchsLetters(t *testing.T) {
 func TestAStatesArticle(t *testing.T) {
 	t.Parallel()
 	d, _ := desk(&memory{})
-	if d.Topic(0) != "Ash (state)" || d.Topic(1) != "Birch Kingdom" {
-		t.Errorf("articles %q and %q", d.Topic(0), d.Topic(1))
+	if d.topic(0) != "Ash (state)" || d.topic(1) != "Birch Kingdom" {
+		t.Errorf("articles %q and %q", d.topic(0), d.topic(1))
 	}
 }

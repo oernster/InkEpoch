@@ -147,7 +147,7 @@ func TestComparing(t *testing.T) {
 	r.sees("map 150 CE", "beside 1301 CE")
 	r.tap(geo.Pair[0].Earlier)
 	r.sees("map 3400 BCE, 0 states", "beside 1301 CE")
-	r.screen.Tap(image.Pt(geo.Width/2, geo.PairCredits[0])) // nothing there
+	r.screen.Tap(image.Pt(geo.Width/2, geo.CreditLines(2)[0])) // nothing there
 	r.tap(geo.Pair[1].Button(layout.Closer))
 	r.sees("closer true, further true")
 	r.control(layout.NavCompare)
@@ -166,7 +166,7 @@ func TestFinding(t *testing.T) {
 	r.key(geo.Keys, "b", keys.Typing)
 	r.key(geo.Keys, "", keys.Space)
 	r.key(geo.Keys, "", keys.Delete)
-	r.sees(`find "b" 0, 1 rows`)
+	r.sees(`find "b" 0, 2 rows`)
 	r.screen.Tap(image.Pt(1, 1)) // nothing there
 	r.tap(geo.Found[0])
 	r.sees("map 200 CE", "at 45 5", "card Birch Kingdom: 200 CE to 1300 CE")
@@ -255,7 +255,7 @@ func TestTurning(t *testing.T) {
 	r.sees("find")
 	turned(surface.Landscape, "find")
 	r.key(wide.Keys, "a", keys.Typing)
-	r.sees(`find "a" 0, 1 rows`)
+	r.sees(`find "a" 0, 2 rows`)
 	r.tap(wide.Reader.StoryBack)
 	r.sees("map")
 }

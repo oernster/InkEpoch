@@ -1,0 +1,1785 @@
+[
+ {
+  "Name": "From Egypt to India",
+  "Guide": true,
+  "When": "1st century",
+  "Way": "Ports named in order by a Greek merchant's guide",
+  "Under": "Ports in the order a merchant's guide of the 1st century names them",
+  "From": 1,
+  "To": 100,
+  "Opens": 50,
+  "Article": "Periplus of the Erythraean Sea",
+  "Source": {
+   "Name": "The Periplus of the Erythraean Sea, translated by W. H. Schoff, 1912",
+   "Address": "https://en.wikisource.org/w/index.php?title=Periplus_of_the_Erythraean_Sea&oldid=15638901",
+   "Licence": "Public domain"
+  },
+  "Stops": [
+   {
+    "Name": "Mussel Harbor",
+    "When": "",
+    "Sentence": "Of the designated ports on the Erythraean Sea, and the market-towns around it, the first is the Egyptian port of Mussel Harbor.",
+    "Place": {
+     "Lon": 34.24,
+     "Lat": 26.16
+    },
+    "Found": {
+     "Name": "Wikipedia: Myos Hormos",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391555970",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391555970
+    }
+   },
+   {
+    "Name": "Berenice",
+    "When": "",
+    "Sentence": "To those sailing down from that place, on the right hand, after eighteen hundred stadia, there is Berenice.",
+    "Place": {
+     "Lon": 35.47,
+     "Lat": 23.91
+    },
+    "Found": {
+     "Name": "Wikipedia: Berenice Troglodytica",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391552222",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391552222
+    }
+   },
+   {
+    "Name": "Muza",
+    "When": "",
+    "Sentence": "Beyond these places, in a bay at the foot of the left side of this gulf, there is a place by the shore called Muza, a market-town established by law, distant altogether from Berenice for those sailing southward, about twelve thousand stadia.",
+    "Place": {
+     "Lon": 43.25,
+     "Lat": 13.32
+    },
+    "Found": {
+     "Name": "Wikipedia: Mokha",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1388229624",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1388229624
+    }
+   },
+   {
+    "Name": "Ocelis",
+    "When": "",
+    "Sentence": "Directly on this strait by the shore there is a village of Arabs, subject to the same chief, called Ocelis; which is not so much a market-town as it is an anchorage and watering-place and the first landing for those sailing into the gulf."
+   },
+   {
+    "Name": "Eudaemon Arabia",
+    "When": "",
+    "Sentence": "Beyond Ocelis, the sea widening again toward the east and soon giving a view of the open ocean, after about twelve hundred stadia there is Eudaemon Arabia, a village by the shore, also of the Kingdom of Charibael, and having convenient anchorages, and watering-places, sweeter and better than those at Ocelis; it lies at the entrance of a bay, and the land recedes from it.",
+    "Place": {
+     "Lon": 45.03,
+     "Lat": 12.8
+    },
+    "Found": {
+     "Name": "Wikipedia: Aden",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393634960",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393634960
+    }
+   },
+   {
+    "Name": "Cana",
+    "When": "",
+    "Sentence": "After Eudaemon Arabia there is a continuous length of coast, and a bay extending two thousand stadia or more, along which there are Nomads and Fish-Eaters living in villages; just beyond the cape projecting from this bay there is another market-town by the shore, Cana, of the Kingdom of Eleazus, the Frankincense Country; and facing it there are two desert islands, one called Island of Birds, the other Dome Island, one hundred and twenty stadia from Cana.",
+    "Place": {
+     "Lon": 48.34,
+     "Lat": 14.03
+    },
+    "Found": {
+     "Name": "Wikipedia: Bir Ali",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1384675919",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1384675919
+    }
+   },
+   {
+    "Name": "Barbaricum",
+    "When": "",
+    "Sentence": "This river has seven mouths, very shallow and marshy, so that they are not navigable, except the one in the middle; at which by the shore, is the market-town, Barbaricum."
+   },
+   {
+    "Name": "Barygaza",
+    "When": "",
+    "Sentence": "Those sailing to Barygaza pass across this gulf, which is three hundred stadia in width, leaving behind to their left the island just visible from their tops toward the east, straight to the very mouth of the river of Barygaza; and this river is called Nammadus.",
+    "Place": {
+     "Lon": 72.99,
+     "Lat": 21.71
+    },
+    "Found": {
+     "Name": "Wikipedia: Bharuch",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391685339",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391685339
+    }
+   },
+   {
+    "Name": "Muziris",
+    "When": "",
+    "Sentence": "Muziris, of the same Kingdom, abounds in ships sent there with cargoes from Arabia, and by the Greeks; it is located on a river, distant from Tyndis by river and sea five hundred stadia, and up the river from the shore twenty stadia.",
+    "Place": {
+     "Lon": 76.2,
+     "Lat": 10.15
+    },
+    "Found": {
+     "Name": "Wikipedia: Muziris",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392945256",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392945256
+    }
+   }
+  ]
+ },
+ {
+  "Name": "Ibn Battuta",
+  "From": 1325,
+  "To": 1352,
+  "Opens": 1325,
+  "Article": "Ibn Battuta",
+  "Source": {
+   "Name": "Wikipedia: Ibn Battuta",
+   "Address": "https://en.wikipedia.org/w/index.php?oldid=1393069601",
+   "Licence": "CC BY-SA 4.0",
+   "Revision": 1393069601
+  },
+  "Stops": [
+   {
+    "Name": "Tangier",
+    "When": "14 June 1325",
+    "Sentence": "On 2 Rajab 725 AH (14 June 1325 AD), Ibn Battuta set off from his home town at the age of 21 to perform a hajj (pilgrimage) to Mecca, a journey that would ordinarily take sixteen months.",
+    "Place": {
+     "Lon": -5.8,
+     "Lat": 35.78
+    },
+    "Found": {
+     "Name": "Wikipedia: Tangier",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392476821",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392476821
+    }
+   },
+   {
+    "Name": "Alexandria",
+    "When": "1326",
+    "Sentence": "In the early spring of 1326, after a journey of over 3,500 km (2,200 mi), Ibn Battuta arrived at the port of Alexandria, at the time part of the Bahri Mamluk empire.",
+    "Place": {
+     "Lon": 29.89,
+     "Lat": 31.2
+    },
+    "Found": {
+     "Name": "Wikipedia: Alexandria",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393367145",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393367145
+    }
+   },
+   {
+    "Name": "Mecca",
+    "When": "17 November 1326",
+    "Sentence": "On 17 November 1326, following a month spent in Mecca, Ibn Battuta joined a large caravan of pilgrims returning to Iraq across the Arabian Peninsula.",
+    "Place": {
+     "Lon": 39.82,
+     "Lat": 21.42
+    },
+    "Found": {
+     "Name": "Wikipedia: Mecca",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392650864",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392650864
+    }
+   },
+   {
+    "Name": "Baghdad",
+    "When": "June 1327",
+    "Sentence": "Finally, he returned across the mountains to Baghdad, arriving there in June 1327.",
+    "Place": {
+     "Lon": 44.37,
+     "Lat": 33.32
+    },
+    "Found": {
+     "Name": "Wikipedia: Baghdad",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393250829",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393250829
+    }
+   },
+   {
+    "Name": "Mogadishu",
+    "When": "1332",
+    "Sentence": "When Ibn Battuta arrived in 1332, Mogadishu stood at the zenith of its prosperity.",
+    "Place": {
+     "Lon": 45.34,
+     "Lat": 2.04
+    },
+    "Found": {
+     "Name": "Wikipedia: Mogadishu",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391886460",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391886460
+    }
+   },
+   {
+    "Name": "Indus",
+    "When": "12 September 1333",
+    "Sentence": "Ibn Battuta and his party reached the Indus River on 12 September 1333.",
+    "Place": {
+     "Lon": 67.44,
+     "Lat": 24.0
+    },
+    "Found": {
+     "Name": "Wikipedia: Indus River",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393047802",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393047802
+    }
+   },
+   {
+    "Name": "Samudra Pasai",
+    "When": "1345",
+    "Sentence": "In 1345, Ibn Battuta travelled to Samudra Pasai Sultanate (called \"al-Jawa\") in present-day Aceh, Northern Sumatra, after 40 days voyage from Sunur Kawan.",
+    "Place": {
+     "Lon": 97.2,
+     "Lat": 5.13
+    },
+    "Found": {
+     "Name": "Wikipedia: Samudera Pasai Sultanate",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1386978674",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1386978674
+    }
+   },
+   {
+    "Name": "Quanzhou",
+    "When": "1345",
+    "Sentence": "In the year 1345, Ibn Battuta arrived at Quanzhou in China's Fujian province, then under the rule of the Mongol-led Yuan dynasty.",
+    "Place": {
+     "Lon": 118.68,
+     "Lat": 24.87
+    },
+    "Found": {
+     "Name": "Wikipedia: Quanzhou",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393647308",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393647308
+    }
+   },
+   {
+    "Name": "Damascus",
+    "When": "1348",
+    "Sentence": "In 1348, Ibn Battuta arrived in Damascus with the intention of retracing the route of his first hajj.",
+    "Place": {
+     "Lon": 36.31,
+     "Lat": 33.51
+    },
+    "Found": {
+     "Name": "Wikipedia: Damascus",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392551977",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392551977
+    }
+   },
+   {
+    "Name": "Tangier",
+    "When": "1349",
+    "Sentence": "On the way he made one last detour to Sardinia, then, in 1349, returned to Tangier by way of Fez, only to discover that his mother had also died a few months before.",
+    "Place": {
+     "Lon": -5.8,
+     "Lat": 35.78
+    },
+    "Found": {
+     "Name": "Wikipedia: Tangier",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392476821",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392476821
+    }
+   },
+   {
+    "Name": "Sijilmasa",
+    "When": "1351",
+    "Sentence": "In the autumn of 1351, Ibn Battuta left Fez and made his way to the town of Sijilmasa on the northern edge of the Sahara in present-day Morocco.",
+    "Place": {
+     "Lon": -4.28,
+     "Lat": 31.28
+    },
+    "Found": {
+     "Name": "Wikipedia: Sijilmasa",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391553691",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391553691
+    }
+   },
+   {
+    "Name": "Taghaza",
+    "When": "1352",
+    "Sentence": "He set out again with a caravan in February 1352 and, after 25 days, arrived at the dry salt lake bed of Taghaza with its salt mines.",
+    "Place": {
+     "Lon": -5,
+     "Lat": 23.6
+    },
+    "Found": {
+     "Name": "Wikipedia: Taghaza",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1378233663",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1378233663
+    }
+   }
+  ]
+ },
+ {
+  "Name": "Zheng He's fleet, seventh voyage",
+  "From": 1431,
+  "To": 1433,
+  "Opens": 1431,
+  "Article": "Ming treasure voyages",
+  "Source": {
+   "Name": "Wikipedia: Ming treasure voyages",
+   "Address": "https://en.wikipedia.org/w/index.php?oldid=1389976317",
+   "Licence": "CC BY-SA 4.0",
+   "Revision": 1389976317
+  },
+  "Stops": [
+   {
+    "Name": "Nanjing",
+    "When": "19 January 1431",
+    "Sentence": "On 19 January 1431, the Chinese treasure fleet embarked from Longwan ('dragon bay') in Nanjing.",
+    "Place": {
+     "Lon": 118.78,
+     "Lat": 32.06
+    },
+    "Found": {
+     "Name": "Wikipedia: Nanjing",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392938907",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392938907
+    }
+   },
+   {
+    "Name": "Liujiagang",
+    "When": "3 February 1431",
+    "Sentence": "They arrived at Liujiagang on 3 February.",
+    "Place": {
+     "Lon": 121.26,
+     "Lat": 31.51
+    },
+    "Found": {
+     "Name": "Wikipedia: Liuhe, Taicang",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1381866778",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1381866778
+    }
+   },
+   {
+    "Name": "Changle",
+    "When": "8 April 1431",
+    "Sentence": "They arrived at Changle on 8 April.",
+    "Place": {
+     "Lon": 119.55,
+     "Lat": 25.92
+    },
+    "Found": {
+     "Name": "Wikipedia: Changle, Fuzhou",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391546539",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391546539
+    }
+   },
+   {
+    "Name": "Qui Nhon",
+    "When": "27 January 1432",
+    "Sentence": "They arrived at Vijaya (near present-day Qui Nhon) in Champa on 27 January and departed from there on 12 February.",
+    "Place": {
+     "Lon": 109.23,
+     "Lat": 13.77
+    },
+    "Found": {
+     "Name": "Wikipedia: Quy Nhơn",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1377713351",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1377713351
+    }
+   },
+   {
+    "Name": "Surabaya",
+    "When": "7 March 1432",
+    "Sentence": "They arrived at Surabaya in Java on 7 March and departed from there on 13 July.",
+    "Place": {
+     "Lon": 112.74,
+     "Lat": -7.25
+    },
+    "Found": {
+     "Name": "Wikipedia: Surabaya",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392499730",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392499730
+    }
+   },
+   {
+    "Name": "Palembang",
+    "When": "24 July 1432",
+    "Sentence": "The fleet arrived at Palembang on 24 July and departed from there on 27 July.",
+    "Place": {
+     "Lon": 104.76,
+     "Lat": -2.99
+    },
+    "Found": {
+     "Name": "Wikipedia: Palembang",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1390893402",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1390893402
+    }
+   },
+   {
+    "Name": "Malacca",
+    "When": "3 August 1432",
+    "Sentence": "They arrived at Malacca on 3 August and departed from there on 2 September.",
+    "Place": {
+     "Lon": 102.25,
+     "Lat": 2.19
+    },
+    "Found": {
+     "Name": "Wikipedia: Malacca City",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1382955868",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1382955868
+    }
+   },
+   {
+    "Name": "Semudera",
+    "When": "12 September 1432",
+    "Sentence": "They arrived at Semudera on 12 September and departed from there on 2 November.",
+    "Place": {
+     "Lon": 97.2,
+     "Lat": 5.13
+    },
+    "Found": {
+     "Name": "Wikipedia: Samudera Pasai Sultanate",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1386978674",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1386978674
+    }
+   },
+   {
+    "Name": "Beruwala",
+    "When": "28 November 1432",
+    "Sentence": "They arrived at Beruwala in Ceylon on 28 November and departed from there on 2 December.",
+    "Place": {
+     "Lon": 79.98,
+     "Lat": 6.47
+    },
+    "Found": {
+     "Name": "Wikipedia: Beruwala",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1387092733",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1387092733
+    }
+   },
+   {
+    "Name": "Calicut",
+    "When": "10 December 1432",
+    "Sentence": "They arrived at Calicut on 10 December and departed from there on 14 December.",
+    "Place": {
+     "Lon": 75.78,
+     "Lat": 11.25
+    },
+    "Found": {
+     "Name": "Wikipedia: Kozhikode",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391132083",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391132083
+    }
+   },
+   {
+    "Name": "Hormuz",
+    "When": "17 January 1433",
+    "Sentence": "They arrived at Hormuz on 17 January 1433 and departed from there on 9 March.",
+    "Place": {
+     "Lon": 56.46,
+     "Lat": 27.07
+    },
+    "Found": {
+     "Name": "Wikipedia: Hormuz Island",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1377383168",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1377383168
+    }
+   },
+   {
+    "Name": "Calicut",
+    "When": "31 March 1433",
+    "Sentence": "The Chinese treasure fleet departed from Hormuz on 9 March 1433, arrived at Calicut on 31 March, and departed from Calicut on 9 April to sail across the ocean.",
+    "Place": {
+     "Lon": 75.78,
+     "Lat": 11.25
+    },
+    "Found": {
+     "Name": "Wikipedia: Kozhikode",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391132083",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391132083
+    }
+   },
+   {
+    "Name": "Semudera",
+    "When": "25 April 1433",
+    "Sentence": "They arrived at Semudera on 25 April and left there on 1 May.",
+    "Place": {
+     "Lon": 97.2,
+     "Lat": 5.13
+    },
+    "Found": {
+     "Name": "Wikipedia: Samudera Pasai Sultanate",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1386978674",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1386978674
+    }
+   },
+   {
+    "Name": "Malacca",
+    "When": "9 May 1433",
+    "Sentence": "On 9 May, they arrived at Malacca.",
+    "Place": {
+     "Lon": 102.25,
+     "Lat": 2.19
+    },
+    "Found": {
+     "Name": "Wikipedia: Malacca City",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1382955868",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1382955868
+    }
+   },
+   {
+    "Name": "Qui Nhon",
+    "When": "13 June 1433",
+    "Sentence": "They arrived at Vijaya (present-day Qiu Nhon) on 13 June and left there on 17 June.",
+    "Place": {
+     "Lon": 109.23,
+     "Lat": 13.77
+    },
+    "Found": {
+     "Name": "Wikipedia: Quy Nhơn",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1377713351",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1377713351
+    }
+   },
+   {
+    "Name": "Taicang",
+    "When": "7 July 1433",
+    "Sentence": "The fleet arrived at Taicang on 7 July.",
+    "Place": {
+     "Lon": 121.17,
+     "Lat": 31.56
+    },
+    "Found": {
+     "Name": "Wikipedia: Taicang",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393246911",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393246911
+    }
+   }
+  ]
+ },
+ {
+  "Name": "Columbus, first voyage",
+  "From": 1492,
+  "To": 1493,
+  "Opens": 1492,
+  "Article": "Voyages of Christopher Columbus",
+  "Source": {
+   "Name": "Wikipedia: Voyages of Christopher Columbus",
+   "Address": "https://en.wikipedia.org/w/index.php?oldid=1393131187",
+   "Licence": "CC BY-SA 4.0",
+   "Revision": 1393131187
+  },
+  "Stops": [
+   {
+    "Name": "Palos",
+    "When": "3 August 1492",
+    "Sentence": "On the morning of 3 August 1492, the expedition departed from the Port of Palos, going down the Rio Tinto and into the Atlantic.",
+    "Place": {
+     "Lon": -6.89,
+     "Lat": 37.23
+    },
+    "Found": {
+     "Name": "Wikipedia: Palos de la Frontera",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1377349481",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1377349481
+    }
+   },
+   {
+    "Name": "Bahamas, first land",
+    "When": "12 October 1492",
+    "Sentence": "They landed on the morning of 12 October.",
+    "Place": {
+     "Lon": -74.5,
+     "Lat": 24.04
+    },
+    "Found": {
+     "Name": "Wikipedia: San Salvador Island",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1390659997",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1390659997
+    }
+   },
+   {
+    "Name": "Cuba",
+    "When": "28 October 1492",
+    "Sentence": "Subsequently they headed toward the eastern coast of a large island which they called Juana (present-day Cuba), landing there on 28 October 1492.",
+    "Place": {
+     "Lon": -80,
+     "Lat": 22
+    },
+    "Found": {
+     "Name": "Wikipedia: Cuba",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393668569",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393668569
+    }
+   },
+   {
+    "Name": "Santa María aground",
+    "When": "25 December 1492",
+    "Sentence": "There, the Santa María ran aground on a sandbank and was shipwrecked on Christmas Day, 25 December 1492; it had to be abandoned.",
+    "Place": {
+     "Lon": -73.38,
+     "Lat": 19.8
+    },
+    "Found": {
+     "Name": "Wikipedia: Môle-Saint-Nicolas",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1389524463",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1389524463
+    }
+   },
+   {
+    "Name": "Bay of Rincón",
+    "When": "13 January 1493",
+    "Sentence": "On 13 January 1493, Columbus made his last stop of this voyage in the Americas, in the Bay of Rincón at the eastern end of the Samaná Peninsula in northeast Hispaniola.",
+    "Place": {
+     "Lon": -69.42,
+     "Lat": 19.25
+    },
+    "Found": {
+     "Name": "Wikipedia: Samaná Peninsula",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1380788434",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1380788434
+    }
+   },
+   {
+    "Name": "Lisbon",
+    "When": "4 March 1493",
+    "Sentence": "He anchored next to a king's harbor patrol ship on 4 March 1493, where he was told a fleet of 100 caravels had been lost in the storm.",
+    "Place": {
+     "Lon": -9.15,
+     "Lat": 38.73
+    },
+    "Found": {
+     "Name": "Wikipedia: Lisbon",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393321820",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393321820
+    }
+   },
+   {
+    "Name": "Palos",
+    "When": "15 March 1493",
+    "Sentence": "He arrived back in Palos on 15 March 1493 and later met with Ferdinand and Isabella in Barcelona to report his findings.",
+    "Place": {
+     "Lon": -6.89,
+     "Lat": 37.23
+    },
+    "Found": {
+     "Name": "Wikipedia: Palos de la Frontera",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1377349481",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1377349481
+    }
+   }
+  ]
+ },
+ {
+  "Name": "Magellan and Elcano",
+  "From": 1519,
+  "To": 1522,
+  "Opens": 1519,
+  "Article": "Magellan expedition",
+  "Source": {
+   "Name": "Wikipedia: Magellan expedition",
+   "Address": "https://en.wikipedia.org/w/index.php?oldid=1389178974",
+   "Licence": "CC BY-SA 4.0",
+   "Revision": 1389178974
+  },
+  "Stops": [
+   {
+    "Name": "Seville",
+    "When": "10 August 1519",
+    "Sentence": "On 10 August 1519, the five ships under Magellan's command left Seville and descended the Guadalquivir River to Sanlúcar de Barrameda, at the mouth of the river.",
+    "Place": {
+     "Lon": -6.0,
+     "Lat": 37.39
+    },
+    "Found": {
+     "Name": "Wikipedia: Seville",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393251493",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393251493
+    }
+   },
+   {
+    "Name": "Sanlúcar",
+    "When": "20 September 1519",
+    "Sentence": "Finally they set sail on 20 September 1519 and left Spain.",
+    "Place": {
+     "Lon": -6.35,
+     "Lat": 36.77
+    },
+    "Found": {
+     "Name": "Wikipedia: Sanlúcar de Barrameda",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1384693314",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1384693314
+    }
+   },
+   {
+    "Name": "Tenerife",
+    "When": "26 September 1519",
+    "Sentence": "On 26 September, the fleet stopped at Tenerife in the Canary Islands, where they took in supplies (including vegetables and pitch, which were cheaper to acquire there than in continental Spain).",
+    "Place": {
+     "Lon": -16.61,
+     "Lat": 28.27
+    },
+    "Found": {
+     "Name": "Wikipedia: Tenerife",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392415814",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392415814
+    }
+   },
+   {
+    "Name": "Rio de Janeiro",
+    "When": "13 December 1519",
+    "Sentence": "On 13 December, the fleet reached Rio de Janeiro.",
+    "Place": {
+     "Lon": -43.21,
+     "Lat": -22.91
+    },
+    "Found": {
+     "Name": "Wikipedia: Rio de Janeiro",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392830062",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392830062
+    }
+   },
+   {
+    "Name": "San Julián",
+    "When": "31 March 1520",
+    "Sentence": "On 31 March 1520, a break in the coast was spotted.",
+    "Place": {
+     "Lon": -67.72,
+     "Lat": -49.3
+    },
+    "Found": {
+     "Name": "Wikipedia: Puerto San Julián",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1376700861",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1376700861
+    }
+   },
+   {
+    "Name": "Cape Virgenes",
+    "When": "21 October 1520",
+    "Sentence": "Soon after, on 21 October 1520, they spotted a headland at 52°S latitude which they named Cape Virgenes.",
+    "Place": {
+     "Lon": -68.35,
+     "Lat": -52.33
+    },
+    "Found": {
+     "Name": "Wikipedia: Cape Virgenes",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1303099117",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1303099117
+    }
+   },
+   {
+    "Name": "Mariana Islands",
+    "When": "6 March 1521",
+    "Sentence": "On 6 March 1521, the fleet reached the Mariana Islands.",
+    "Place": {
+     "Lon": 144.8,
+     "Lat": 13.5
+    },
+    "Found": {
+     "Name": "Wikipedia: Guam",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1390697312",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1390697312
+    }
+   },
+   {
+    "Name": "Homonhon",
+    "When": "16 March 1521",
+    "Sentence": "On 16 March, a week after leaving Guam, the fleet first sighted the island of Samar, then landed on the island of Homonhon, which was then uninhabited.",
+    "Place": {
+     "Lon": 125.74,
+     "Lat": 10.76
+    },
+    "Found": {
+     "Name": "Wikipedia: Homonhon",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1364034997",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1364034997
+    }
+   },
+   {
+    "Name": "Limasawa",
+    "When": "28 March 1521",
+    "Sentence": "On the morning of 28 March, they neared the island of Limasawa and encountered some natives in canoes who then alerted balangay warships of two local rulers from Mindanao who were on a hunting expedition in Limasawa.",
+    "Place": {
+     "Lon": 125.08,
+     "Lat": 9.91
+    },
+    "Found": {
+     "Name": "Wikipedia: Limasawa",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392854036",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392854036
+    }
+   },
+   {
+    "Name": "Cebu sighted",
+    "When": "6 April 1521",
+    "Sentence": "They sighted Cebu on 6 April, and made landfall the next day.",
+    "Place": {
+     "Lon": 123.9,
+     "Lat": 10.29
+    },
+    "Found": {
+     "Name": "Wikipedia: Cebu City",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393547958",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393547958
+    }
+   },
+   {
+    "Name": "Tidore",
+    "When": "8 November 1521",
+    "Sentence": "The ships finally reached the Moluccas on 8 November, when they reached the island of Tidore.",
+    "Place": {
+     "Lon": 127.4,
+     "Lat": 0.68
+    },
+    "Found": {
+     "Name": "Wikipedia: Tidore",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1378382325",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1378382325
+    }
+   },
+   {
+    "Name": "Cape of Good Hope",
+    "When": "6 May 1522",
+    "Sentence": "By 6 May 1522 the Victoria rounded the Cape of Good Hope, with only rice for rations.",
+    "Place": {
+     "Lon": 18.48,
+     "Lat": -34.36
+    },
+    "Found": {
+     "Name": "Wikipedia: Cape of Good Hope",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391412863",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391412863
+    }
+   },
+   {
+    "Name": "Cape Verde",
+    "When": "9 July 1522",
+    "Sentence": "Twenty crewmen died of starvation by 9 July 1522, when Elcano put into Portuguese Cape Verde for provisions.",
+    "Place": {
+     "Lon": -23.63,
+     "Lat": 15.07
+    },
+    "Found": {
+     "Name": "Wikipedia: Santiago, Cape Verde",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1389381427",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1389381427
+    }
+   },
+   {
+    "Name": "Sanlúcar",
+    "When": "6 September 1522",
+    "Sentence": "On 6 September 1522, Elcano and the remaining crew of Magellan's voyage arrived in Sanlúcar de Barrameda in Spain aboard Victoria, almost exactly three years after they departed.",
+    "Place": {
+     "Lon": -6.35,
+     "Lat": 36.77
+    },
+    "Found": {
+     "Name": "Wikipedia: Sanlúcar de Barrameda",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1384693314",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1384693314
+    }
+   }
+  ]
+ },
+ {
+  "Name": "Drake round the world",
+  "From": 1577,
+  "To": 1580,
+  "Opens": 1577,
+  "Article": "Francis Drake's circumnavigation",
+  "Source": {
+   "Name": "Wikipedia: Francis Drake's circumnavigation",
+   "Address": "https://en.wikipedia.org/w/index.php?oldid=1393166237",
+   "Licence": "CC BY-SA 4.0",
+   "Revision": 1393166237
+  },
+  "Stops": [
+   {
+    "Name": "Plymouth",
+    "When": "13 December 1577",
+    "Sentence": "They finally left Plymouth on 13 December heading South into the Atlantic, but poor winds led them to their first port of call two weeks later at Mogador off Morocco.",
+    "Place": {
+     "Lon": -4.14,
+     "Lat": 50.37
+    },
+    "Found": {
+     "Name": "Wikipedia: Plymouth",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393538344",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393538344
+    }
+   },
+   {
+    "Name": "Puerto Deseado",
+    "When": "17 May 1578",
+    "Sentence": "On 17 May the fleet anchored in Deseado in order for the other ships to catch up, and over the next few days the fleet was brought together except the Swan under Doughty.",
+    "Place": {
+     "Lon": -65.92,
+     "Lat": -47.75
+    },
+    "Found": {
+     "Name": "Wikipedia: Puerto Deseado",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1374794507",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1374794507
+    }
+   },
+   {
+    "Name": "Valparaíso",
+    "When": "5 December 1578",
+    "Sentence": "On 5 December he viewed the small Spanish settlement of Valparaíso, a coastal town with a number of houses and a church.",
+    "Place": {
+     "Lon": -71.62,
+     "Lat": -33.05
+    },
+    "Found": {
+     "Name": "Wikipedia: Valparaíso",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391219735",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391219735
+    }
+   },
+   {
+    "Name": "Callao",
+    "When": "13 February 1579",
+    "Sentence": "As a result, Drake entered Callao which was the harbour for Lima on 13 February.",
+    "Place": {
+     "Lon": -77.14,
+     "Lat": -12.05
+    },
+    "Found": {
+     "Name": "Wikipedia: Callao",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391007468",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391007468
+    }
+   },
+   {
+    "Name": "Northern California",
+    "When": "17 June 1579",
+    "Sentence": "On 17 June, as Drake headed South, his crew found a protected cove and landed on the coast of what is now Northern California.",
+    "Place": {
+     "Lon": -122.92,
+     "Lat": 38.01
+    },
+    "Found": {
+     "Name": "Wikipedia: Drakes Bay",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391589064",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391589064
+    }
+   },
+   {
+    "Name": "Celebes, on a reef",
+    "When": "8 January 1580",
+    "Sentence": "Drake sought a place to trim and water his ship and soon arrived off the Celebes islands unaware of the dangerous shoals and subsequently became caught on a reef on 8 January 1580.",
+    "Place": {
+     "Lon": 123.21,
+     "Lat": -1.41
+    },
+    "Found": {
+     "Name": "Wikipedia: Banggai Islands Regency",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1373991884",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1373991884
+    }
+   },
+   {
+    "Name": "Tjilatjap",
+    "When": "11 March 1580",
+    "Sentence": "On 11 March they eventually touched down at Tjilatjap on Java having anchored a safe distance from land.",
+    "Place": {
+     "Lon": 109,
+     "Lat": -7.73
+    },
+    "Found": {
+     "Name": "Wikipedia: Cilacap Regency",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391176496",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391176496
+    }
+   },
+   {
+    "Name": "Cape of Good Hope",
+    "When": "15 June 1580",
+    "Sentence": "They rounded the Cape of Good Hope on 15 June where they feared severe storms after reading from accounts by Portuguese and Spanish sailors but were surprised on encountering good weather and a decent wind.",
+    "Place": {
+     "Lon": 18.48,
+     "Lat": -34.36
+    },
+    "Found": {
+     "Name": "Wikipedia: Cape of Good Hope",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391412863",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391412863
+    }
+   },
+   {
+    "Name": "Sierra Leone",
+    "When": "22 July 1580",
+    "Sentence": "As they continued North they reached the Western tip of West Africa (present day Sierra Leone) and landed on 22 July taking on fresh water, fruit and provisions.",
+    "Place": {
+     "Lon": -13.24,
+     "Lat": 8.49
+    },
+    "Found": {
+     "Name": "Wikipedia: Freetown",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1389752251",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1389752251
+    }
+   },
+   {
+    "Name": "Plymouth",
+    "When": "26 September 1580",
+    "Sentence": "Drake arrived in the English Channel on 26 September and soon came across some fishermen, asking them about who was on the throne and if England was at peace.",
+    "Place": {
+     "Lon": -4.14,
+     "Lat": 50.37
+    },
+    "Found": {
+     "Name": "Wikipedia: Plymouth",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393538344",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393538344
+    }
+   }
+  ]
+ },
+ {
+  "Name": "Hasekura's embassy",
+  "From": 1613,
+  "To": 1620,
+  "Opens": 1613,
+  "Article": "Hasekura Tsunenaga",
+  "Source": {
+   "Name": "Wikipedia: Hasekura Tsunenaga",
+   "Address": "https://en.wikipedia.org/w/index.php?oldid=1384755036",
+   "Licence": "CC BY-SA 4.0",
+   "Revision": 1384755036
+  },
+  "Stops": [
+   {
+    "Name": "Tsukinoura",
+    "When": "28 October 1613",
+    "Sentence": "Upon completion, the ship left on 28 October 1613 for Acapulco with around 180 people on board, including 10 samurai of the shōgun (provided by the Minister of the Navy Mukai Shōgen Tadakatsu), 12 samurai from Sendai, 120 Japanese merchants, sailors, and servants, and around 40 Spaniards and Portuguese, including Sebastián Vizcaíno who, in his own words, only had the quality of a passenger.",
+    "Place": {
+     "Lon": 141.3,
+     "Lat": 38.42
+    },
+    "Found": {
+     "Name": "Wikipedia: Ishinomaki",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1389164124",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1389164124
+    }
+   },
+   {
+    "Name": "Cape Mendocino",
+    "When": "26 December 1613",
+    "Sentence": "The ship sighted Cape Mendocino on 26 December 1613, continuing along the California coast and landing at Zacatula in Colima on 22 January 1614.",
+    "Place": {
+     "Lon": -124.41,
+     "Lat": 40.44
+    },
+    "Found": {
+     "Name": "Wikipedia: Cape Mendocino",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1384193739",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1384193739
+    }
+   },
+   {
+    "Name": "Acapulco",
+    "When": "25 January 1614",
+    "Sentence": "The delegation arrived at Acapulco on 25 January, after three months at sea.",
+    "Place": {
+     "Lon": -99.88,
+     "Lat": 16.86
+    },
+    "Found": {
+     "Name": "Wikipedia: Acapulco",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391865570",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391865570
+    }
+   },
+   {
+    "Name": "Mexico City",
+    "When": "24 March 1614",
+    "Sentence": "The embassy remained two months in Acapulco and entered Mexico City on 24 March, where it was received with great ceremony.",
+    "Place": {
+     "Lon": -99.13,
+     "Lat": 19.43
+    },
+    "Found": {
+     "Name": "Wikipedia: Mexico City",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393284473",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393284473
+    }
+   },
+   {
+    "Name": "Sanlúcar",
+    "When": "5 October 1614",
+    "Sentence": "The fleet arrived in Sanlúcar de Barrameda on 5 October 1614.",
+    "Place": {
+     "Lon": -6.35,
+     "Lat": 36.77
+    },
+    "Found": {
+     "Name": "Wikipedia: Sanlúcar de Barrameda",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1384693314",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1384693314
+    }
+   },
+   {
+    "Name": "Seville",
+    "When": "23 October 1614",
+    "Sentence": "The Japanese ambassador Hasekura Rokuemon, sent by Joate Masamune, king of Boju, entered Seville on Wednesday, 23 October 1614.",
+    "Place": {
+     "Lon": -6.0,
+     "Lat": 37.39
+    },
+    "Found": {
+     "Name": "Wikipedia: Seville",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393251493",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393251493
+    }
+   },
+   {
+    "Name": "Madrid",
+    "When": "30 January 1615",
+    "Sentence": "The Japanese embassy met with King Philip III in Madrid on 30 January 1615.",
+    "Place": {
+     "Lon": -3.7,
+     "Lat": 40.42
+    },
+    "Found": {
+     "Name": "Wikipedia: Madrid",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392643137",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392643137
+    }
+   },
+   {
+    "Name": "Rome",
+    "When": "20 September 1615",
+    "Sentence": "The Japanese Embassy arrived at Rome on 20 September 1615 and was received by Cardinal Burgecio; the delegation met Pope Paul V on 3 November.",
+    "Place": {
+     "Lon": 12.48,
+     "Lat": 41.89
+    },
+    "Found": {
+     "Name": "Wikipedia: Rome",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392822711",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392822711
+    }
+   },
+   {
+    "Name": "Philippines",
+    "When": "April 1618",
+    "Sentence": "In April 1618, the San Juan Bautista arrived in the Philippines from Mexico, with Hasekura and Luis Sotelo on board.",
+    "Place": {
+     "Lon": 120.98,
+     "Lat": 14.6
+    },
+    "Found": {
+     "Name": "Wikipedia: Manila",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393393925",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393393925
+    }
+   },
+   {
+    "Name": "Nagasaki",
+    "When": "August 1620",
+    "Sentence": "He finally returned to Japan in August 1620, reaching the harbour of Nagasaki.",
+    "Place": {
+     "Lon": 129.87,
+     "Lat": 32.74
+    },
+    "Found": {
+     "Name": "Wikipedia: Nagasaki",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392432231",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392432231
+    }
+   }
+  ]
+ },
+ {
+  "Name": "Cook, first voyage",
+  "From": 1768,
+  "To": 1771,
+  "Opens": 1768,
+  "Article": "First voyage of James Cook",
+  "Source": {
+   "Name": "Wikipedia: First voyage of James Cook",
+   "Address": "https://en.wikipedia.org/w/index.php?oldid=1369795522",
+   "Licence": "CC BY-SA 4.0",
+   "Revision": 1369795522
+  },
+  "Stops": [
+   {
+    "Name": "Plymouth",
+    "When": "26 August 1768",
+    "Sentence": "Cook departed from Plymouth on 26 August 1768, carrying 94 people and 18 months of provisions.",
+    "Place": {
+     "Lon": -4.14,
+     "Lat": 50.37
+    },
+    "Found": {
+     "Name": "Wikipedia: Plymouth",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393538344",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393538344
+    }
+   },
+   {
+    "Name": "Rio de Janeiro",
+    "When": "15 November 1768",
+    "Sentence": "On 15 November, Endeavour reached Rio de Janeiro and stayed there until 2 December, re-provisioning and making repairs.",
+    "Place": {
+     "Lon": -43.21,
+     "Lat": -22.91
+    },
+    "Found": {
+     "Name": "Wikipedia: Rio de Janeiro",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392830062",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392830062
+    }
+   },
+   {
+    "Name": "Tahiti",
+    "When": "13 April 1769",
+    "Sentence": "The ship rounded Cape Horn and continued westward across the Pacific to arrive at Matavai Bay, Tahiti on 13 April 1769, where the observations were to be made.",
+    "Place": {
+     "Lon": -149.42,
+     "Lat": -17.67
+    },
+    "Found": {
+     "Name": "Wikipedia: Tahiti",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1390938326",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1390938326
+    }
+   },
+   {
+    "Name": "Huahine",
+    "When": "16 July 1769",
+    "Sentence": "Endeavour left Tahiti on 13 July and entered the harbour of the nearby island of Huahine on 16 July.",
+    "Place": {
+     "Lon": -151,
+     "Lat": -16.73
+    },
+    "Found": {
+     "Name": "Wikipedia: Huahine",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1387779235",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1387779235
+    }
+   },
+   {
+    "Name": "Raiatea",
+    "When": "20 July 1769",
+    "Sentence": "From Huahine Cook sailed to the neighbouring island of Raiatea where, on 20 July, he raised the flag and claimed Raiatea-Tahaa and the \"adjacent\" islands of Huahine, Borabora, Tupai (Motu Iti) and Maurua (Maupiti) for Great Britain, naming them the Society Islands \"as they lay contiguous to one another\".",
+    "Place": {
+     "Lon": -151.44,
+     "Lat": -16.82
+    },
+    "Found": {
+     "Name": "Wikipedia: Raʻiātea",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1385218307",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1385218307
+    }
+   },
+   {
+    "Name": "Poverty Bay",
+    "When": "7 October 1769",
+    "Sentence": "Cook and a landing party arrived onshore on 7 October at Poverty Bay in the north-east of the North Island.",
+    "Place": {
+     "Lon": 177.99,
+     "Lat": -38.72
+    },
+    "Found": {
+     "Name": "Wikipedia: Poverty Bay",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1366611735",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1366611735
+    }
+   },
+   {
+    "Name": "Mercury Bay",
+    "When": "9 November 1769",
+    "Sentence": "Sailing north, Endeavour next anchored at Mercury Bay where Cook observed the transit of Mercury on 9 November.",
+    "Place": {
+     "Lon": 175.78,
+     "Lat": -36.78
+    },
+    "Found": {
+     "Name": "Wikipedia: Mercury Bay",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1367811964",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1367811964
+    }
+   },
+   {
+    "Name": "Botany Bay",
+    "When": "29 April 1770",
+    "Sentence": "On 29 April, Cook and crew made their first landfall on the continent at a beach now known as Silver Beach on Botany Bay (Kamay).",
+    "Place": {
+     "Lon": 151.23,
+     "Lat": -34.0
+    },
+    "Found": {
+     "Name": "Wikipedia: Botany Bay",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1388292940",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1388292940
+    }
+   },
+   {
+    "Name": "Bustard Bay",
+    "When": "23 May 1770",
+    "Sentence": "He stopped at Bustard Bay (now known as Seventeen Seventy) at 8 o'clock on 23 May 1770 in five fathoms water on a sandy bottom at the south point of the Bay.",
+    "Place": {
+     "Lon": 151.89,
+     "Lat": -24.16
+    },
+    "Found": {
+     "Name": "Wikipedia: Seventeen Seventy, Queensland",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1384191789",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1384191789
+    }
+   },
+   {
+    "Name": "Reef off Queensland",
+    "When": "11 June 1770",
+    "Sentence": "On 11 June 1770, Endeavour ran aground on a shoal of the Great Barrier Reef.",
+    "Place": {
+     "Lon": 145.58,
+     "Lat": -15.78
+    },
+    "Found": {
+     "Name": "Wikipedia: Endeavour Reef",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1352111848",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1352111848
+    }
+   },
+   {
+    "Name": "Cape York",
+    "When": "22 August 1770",
+    "Sentence": "At about midday on 22 August 1770, Cook reached the northernmost tip of the coast.",
+    "Place": {
+     "Lon": 142.4,
+     "Lat": -10.73
+    },
+    "Found": {
+     "Name": "Wikipedia: Possession Island (Queensland)",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1373989290",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1373989290
+    }
+   },
+   {
+    "Name": "Cape of Good Hope",
+    "When": "13 March 1771",
+    "Sentence": "They resumed their journey on 26 December, rounded the Cape of Good Hope on 13 March 1771, and reached the English port of Deal on 12 July.",
+    "Place": {
+     "Lon": 18.42,
+     "Lat": -33.93
+    },
+    "Found": {
+     "Name": "Wikipedia: Cape Town",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392984463",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392984463
+    }
+   },
+   {
+    "Name": "Deal",
+    "When": "12 July 1771",
+    "Sentence": "They resumed their journey on 26 December, rounded the Cape of Good Hope on 13 March 1771, and reached the English port of Deal on 12 July.",
+    "Place": {
+     "Lon": 1.4,
+     "Lat": 51.22
+    },
+    "Found": {
+     "Name": "Wikipedia: Deal, Kent",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392889236",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392889236
+    }
+   }
+  ]
+ },
+ {
+  "Name": "Darwin on the Beagle",
+  "From": 1831,
+  "To": 1836,
+  "Opens": 1831,
+  "Article": "Second voyage of HMS Beagle",
+  "Source": {
+   "Name": "Wikipedia: Second voyage of HMS Beagle",
+   "Address": "https://en.wikipedia.org/w/index.php?oldid=1393586916",
+   "Licence": "CC BY-SA 4.0",
+   "Revision": 1393586916
+  },
+  "Stops": [
+   {
+    "Name": "Plymouth",
+    "When": "27 December 1831",
+    "Sentence": "Finally, on the morning of 27 December, Beagle left its anchorage in the Barn Pool, under Mount Edgecumbe on the west side of Plymouth Sound and set out on its surveying expedition.",
+    "Place": {
+     "Lon": -4.14,
+     "Lat": 50.37
+    },
+    "Found": {
+     "Name": "Wikipedia: Plymouth",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393538344",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393538344
+    }
+   },
+   {
+    "Name": "Tenerife",
+    "When": "6 January 1832",
+    "Sentence": "Then on 6 January, it reached Tenerife in the Canary Islands but was quarantined there because of cholera in England.",
+    "Place": {
+     "Lon": -16.61,
+     "Lat": 28.27
+    },
+    "Found": {
+     "Name": "Wikipedia: Tenerife",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392415814",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392415814
+    }
+   },
+   {
+    "Name": "Bahia",
+    "When": "28 February 1832",
+    "Sentence": "They reached the continent and arrived at the port on 28 February.",
+    "Place": {
+     "Lon": -38.48,
+     "Lat": -12.97
+    },
+    "Found": {
+     "Name": "Wikipedia: Salvador, Bahia",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392260710",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392260710
+    }
+   },
+   {
+    "Name": "Rio de Janeiro",
+    "When": "4 April 1832",
+    "Sentence": "They manoeuvred Beagle into Rio de Janeiro harbour \"in first rate style\" on 4 April, with Darwin enthusiastically helping.",
+    "Place": {
+     "Lon": -43.21,
+     "Lat": -22.91
+    },
+    "Found": {
+     "Name": "Wikipedia: Rio de Janeiro",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392830062",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392830062
+    }
+   },
+   {
+    "Name": "Montevideo",
+    "When": "26 July 1832",
+    "Sentence": "As they arrived at Montevideo on 26 July, HMS Druid signalled them to \"clear for action\" as British property had been seized in growing unrest after \"military usurpation\" deposed Lavalleja.",
+    "Place": {
+     "Lon": -56.18,
+     "Lat": -34.91
+    },
+    "Found": {
+     "Name": "Wikipedia: Montevideo",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392491292",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392491292
+    }
+   },
+   {
+    "Name": "Tierra del Fuego",
+    "When": "18 December 1832",
+    "Sentence": "They reached Tierra del Fuego on 18 December 1832, and Darwin was taken by surprise at what he perceived as the crude savagery of the Yaghan natives, in stark contrast to the \"civilised\" behaviour of the three Fuegians they were returning as missionaries (who had been given the names York Minster, Fuegia Basket and Jemmy Button).",
+    "Place": {
+     "Lon": -69,
+     "Lat": -54
+    },
+    "Found": {
+     "Name": "Wikipedia: Isla Grande de Tierra del Fuego",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392203129",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392203129
+    }
+   },
+   {
+    "Name": "Port Desire",
+    "When": "23 December 1833",
+    "Sentence": "They sailed south, putting in at Port Desire on 23 December, and the following day Darwin shot a guanaco which provided them with a Christmas meal.",
+    "Place": {
+     "Lon": -65.92,
+     "Lat": -47.75
+    },
+    "Found": {
+     "Name": "Wikipedia: Puerto Deseado",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1374794507",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1374794507
+    }
+   },
+   {
+    "Name": "Chiloé",
+    "When": "28 June 1834",
+    "Sentence": "Beagle and Adventure now surveyed the Straits of Magellan before sailing north up the west coast, reaching Chiloé Island in the wet and heavily wooded Chiloé Archipelago on 28 June 1834.",
+    "Place": {
+     "Lon": -73.99,
+     "Lat": -42.68
+    },
+    "Found": {
+     "Name": "Wikipedia: Chiloé Island",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1363906109",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1363906109
+    }
+   },
+   {
+    "Name": "Valparaíso",
+    "When": "23 July 1834",
+    "Sentence": "They arrived at Valparaíso on 23 July, and Darwin \"got scent of some fossil bones .... if gold or galloping will get them, they shall be mine.\" After several walks in the area, he obtained horses and, on 14 August, set off up the volcanic Andes with a companion.",
+    "Place": {
+     "Lon": -71.62,
+     "Lat": -33.05
+    },
+    "Found": {
+     "Name": "Wikipedia: Valparaíso",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391219735",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391219735
+    }
+   },
+   {
+    "Name": "Valdivia",
+    "When": "8 February 1835",
+    "Sentence": "They arrived at the port of Valdivia on 8 February 1835.",
+    "Place": {
+     "Lon": -73.25,
+     "Lat": -39.81
+    },
+    "Found": {
+     "Name": "Wikipedia: Valdivia",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391222316",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391222316
+    }
+   },
+   {
+    "Name": "Concepción",
+    "When": "4 March 1835",
+    "Sentence": "They sailed 200 miles (320 km) north to Concepción, and arrived on 4 March to find that the same earthquake had devastated the city by repeated shocks and a tsunami, with even the cathedral in ruins.",
+    "Place": {
+     "Lon": -73.05,
+     "Lat": -36.83
+    },
+    "Found": {
+     "Name": "Wikipedia: Concepción, Chile",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391219276",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391219276
+    }
+   },
+   {
+    "Name": "Copiapó",
+    "When": "5 July 1835",
+    "Sentence": "After another gruelling expedition in the Andes, while Beagle was refitted, he rejoined it at Copiapó on 5 July and sailed to Lima but found an armed insurrection in progress and had to stay with the ship.",
+    "Place": {
+     "Lon": -70.33,
+     "Lat": -27.37
+    },
+    "Found": {
+     "Name": "Wikipedia: Copiapó",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391219386",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391219386
+    }
+   },
+   {
+    "Name": "Galápagos",
+    "When": "15 September 1835",
+    "Sentence": "A week out of Lima, Beagle reached the Galápagos Islands on 15 September 1835.",
+    "Place": {
+     "Lon": -90.5,
+     "Lat": -0.5
+    },
+    "Found": {
+     "Name": "Wikipedia: Galápagos Islands",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392584387",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392584387
+    }
+   },
+   {
+    "Name": "Tahiti",
+    "When": "15 November 1835",
+    "Sentence": "Arriving at Tahiti on 15 November, he soon found interest in luxuriant vegetation and the pleasant intelligent natives who showed the benefits of Christianity, refuting allegations he had read about tyrannical missionaries overturning indigenous cultures.",
+    "Place": {
+     "Lon": -149.42,
+     "Lat": -17.67
+    },
+    "Found": {
+     "Name": "Wikipedia: Tahiti",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1390938326",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1390938326
+    }
+   },
+   {
+    "Name": "New Zealand",
+    "When": "19 December 1835",
+    "Sentence": "On 19 December, they reached New Zealand, where Darwin thought the tattooed Māori to be savages with the character of a much lower order than the Tahitians.",
+    "Place": {
+     "Lon": 174.17,
+     "Lat": -35.2
+    },
+    "Found": {
+     "Name": "Wikipedia: Bay of Islands",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393591611",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393591611
+    }
+   },
+   {
+    "Name": "Sydney",
+    "When": "12 January 1836",
+    "Sentence": "The first sight of Australia on 12 January 1836 reminded him of Patagonia, but inland the country improved, and he was soon filled with admiration at the bustling city of Sydney.",
+    "Place": {
+     "Lon": 151.21,
+     "Lat": -33.87
+    },
+    "Found": {
+     "Name": "Wikipedia: Sydney",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1391681921",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1391681921
+    }
+   },
+   {
+    "Name": "Keeling Islands",
+    "When": "1 April 1836",
+    "Sentence": "He chose the Keeling Islands in the Indian Ocean, and on arrival on 1 April, the entire crew set to work.",
+    "Place": {
+     "Lon": 96.89,
+     "Lat": -12.12
+    },
+    "Found": {
+     "Name": "Wikipedia: Cocos (Keeling) Islands",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1393147082",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1393147082
+    }
+   },
+   {
+    "Name": "Mauritius",
+    "When": "29 April 1836",
+    "Sentence": "Arriving at Mauritius on 29 April 1836, Darwin was impressed by the civilised prosperity of the French colony, which had come under British rule.",
+    "Place": {
+     "Lon": 57.5,
+     "Lat": -20.2
+    },
+    "Found": {
+     "Name": "Wikipedia: Mauritius",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392424802",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392424802
+    }
+   },
+   {
+    "Name": "Cape of Good Hope",
+    "When": "31 May 1836",
+    "Sentence": "Beagle reached the Cape of Good Hope on 31 May.",
+    "Place": {
+     "Lon": 18.42,
+     "Lat": -33.93
+    },
+    "Found": {
+     "Name": "Wikipedia: Cape Town",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1392984463",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1392984463
+    }
+   },
+   {
+    "Name": "Falmouth",
+    "When": "2 October 1836",
+    "Sentence": "After a stormy passage including a stop for supplies at the Azores, the Beagle finally reached England on 2 October 1836 and anchored at Falmouth, Cornwall.",
+    "Place": {
+     "Lon": -5.07,
+     "Lat": 50.15
+    },
+    "Found": {
+     "Name": "Wikipedia: Falmouth, Cornwall",
+     "Address": "https://en.wikipedia.org/w/index.php?oldid=1390722042",
+     "Licence": "CC BY-SA 4.0",
+     "Revision": 1390722042
+    }
+   }
+  ]
+ }
+]

@@ -10,13 +10,18 @@ import (
 )
 
 // noted is maps with what is known of the article being fetched on the cards
-// of its state.
+// it is about.
 func (a *App) noted(maps []application.Map) []application.Map {
 	for _, m := range maps {
-		if m.Card == nil || !m.Card.Recorded {
+		if m.Card == nil || m.Card.Topic == "" {
 			continue
 		}
-		if says := a.fetcher.Says(a.d.Desk.Topic(m.Card.Record)); says != "" {
+		says := a.fetcher.Says(m.Card.Topic)
+		switch {
+		case says == "":
+		case m.Card.City:
+			m.Card.Says = says
+		default:
 			m.Card.Under = says
 		}
 	}
@@ -32,15 +37,15 @@ func (a *App) read(ctx context.Context, title string) {
 	a.fetcher.Ask(ctx, title)
 }
 
-// tookArticle opens an article fetched if its state's card is still showing;
-// one that could not be had is said on the card (FR-023).
+// tookArticle opens an article fetched if what led to it is still showing; one
+// that could not be had is said there (FR-023).
 func (a *App) tookArticle(ctx context.Context, f reader.Fetched) {
 	got := a.fetcher.Took(f)
 	if got == reader.Faulted {
 		a.fault(f.Fault)
 		return
 	}
-	if got == reader.Stale || a.over != onMap {
+	if got == reader.Stale || a.over != onMap && a.about() == "" {
 		return
 	}
 	if got == reader.Ready && a.showing(f.Title) {
@@ -49,21 +54,26 @@ func (a *App) tookArticle(ctx context.Context, f reader.Fetched) {
 	a.draw(ctx)
 }
 
-// showing reports whether a card showing is that of the state the article
-// titled title is about.
+// showing reports whether a card or a page showing leads to the article titled
+// title.
 func (a *App) showing(title string) bool {
+	if a.over != onMap {
+		return a.about() == title
+	}
 	for _, m := range a.d.Desk.Maps(a.mapSize(a.painter())) {
-		if m.Card != nil && m.Card.Recorded && a.d.Desk.Topic(m.Card.Record) == title {
+		if m.Card != nil && m.Card.Topic == title {
 			return true
 		}
 	}
 	return false
 }
 
-// open shows the kept article titled title; false when it cannot be read.
+// open shows the kept article titled title, whose Back leads to what is
+// showing now; false when it cannot be read.
 func (a *App) open(title string) bool {
 	kept, ok := a.d.Stock.Kept(title)
 	if ok {
+		a.from, a.fromPage = a.over, a.page
 		a.show(onArticle)
 		a.article = reader.Article{Title: title, Reading: reading.Word(kept, a.d.Has)}
 	}
@@ -80,7 +90,7 @@ func (a *App) tookPictures(ctx context.Context, b reader.Batch) {
 		a.fault(b.Fault)
 		return
 	}
-	if a.over == onArticle && a.article.Shows(b, a.page) {
+	if a.over == onCloser || a.over == onArticle && a.article.Shows(b, a.page) {
 		a.draw(ctx)
 	}
 }

@@ -34,7 +34,7 @@ func (p drawn) frame(format string, args ...any) *image.RGBA {
 	return testkit.Frame(p.Geometry().Width, p.Geometry().Height, format, args...)
 }
 
-func (p drawn) Maps(maps []application.Map, closer, further bool) *image.RGBA {
+func (p drawn) Maps(maps []application.Map, _ layout.MapPage, l application.Legend, leads [layout.MapButtons]bool) (*image.RGBA, []application.Dot) {
 	var said []string
 	for _, m := range maps {
 		s := fmt.Sprintf("%s, %d states at %.0f %.0f", m.Year, len(m.Records), m.Frame.Middle.Lon, m.Frame.Middle.Lat)
@@ -43,7 +43,47 @@ func (p drawn) Maps(maps []application.Map, closer, further bool) *image.RGBA {
 		}
 		said = append(said, s)
 	}
-	return p.frame("map %s; closer %v, further %v", strings.Join(said, " beside "), closer, further)
+	key := ""
+	if !l.Empty() {
+		key = fmt.Sprintf("; key of %d dots: %s", len(maps[0].Dots), l.Says)
+	}
+	return p.frame("map %s; closer %v, further %v%s", strings.Join(said, " beside "), leads[layout.Closer], leads[layout.Further], key), maps[0].Dots
+}
+
+// named is a page beside the map with a frame that says what it is; what
+// answers a tap on it stays.
+func (p drawn) named(d paint.Drawn, format string, args ...any) paint.Drawn {
+	d.Frame = p.frame(format, args...)
+	return d
+}
+
+func (p drawn) Figures(f application.Figures, page int, note string) paint.Drawn {
+	return p.named(p.Painter.Figures(f, page, note), "figures of %s %d: %s", f.Title, page, note)
+}
+
+func (p drawn) Layers(l application.LayersPage) paint.Drawn {
+	return p.named(p.Painter.Layers(l), "layers: %s, %d on offer, cities %v", l.Under, len(l.Switches), l.Switches[0].On)
+}
+
+func (p drawn) Voyages(rows []application.VoyageRow) paint.Drawn {
+	return p.named(p.Painter.Voyages(rows), "voyages: %d", len(rows))
+}
+
+func (p drawn) Voyage(j application.Journey, note string) paint.Drawn {
+	return p.named(p.Painter.Voyage(j, note), "voyage %s at %s: %s", j.Title, j.Heading, note)
+}
+
+func (p drawn) OldMaps(maps []domain.OldMap, under string, page int) paint.Drawn {
+	return p.named(p.Painter.OldMaps(maps, under, page), "old maps %d of %d", page, len(maps))
+}
+
+func (p drawn) OldMap(m application.OldMap, i, count int, note string) paint.Drawn {
+	return p.named(p.Painter.OldMap(m, i, count, note), "old map %s: %s", m.Title, note)
+}
+
+func (p drawn) Closer(m application.OldMap, l application.Look, sharper image.Image, note string) paint.Drawn {
+	d := p.Painter.Closer(m, l, sharper, note)
+	return p.named(d, "closer %s at %d, %.2f %.2f, sharper %v: %s", m.Title, d.Seen.Level, d.Seen.X, d.Seen.Y, sharper != nil, note)
 }
 
 func (p drawn) List(l application.List, page int, note string, _ int) *image.RGBA {
@@ -104,11 +144,12 @@ type rig struct {
 	holds  testkit.Holds
 	log    *testkit.Log
 	done   chan struct{}
+	layers *domain.Layers
 }
 
 func newRig(t *testing.T) *rig {
 	return &rig{t: t, screen: testkit.NewScreen(surface.Portrait), lib: testkit.NewLibrary(), web: testkit.NewWeb(),
-		store: &store{}, log: &testkit.Log{}, done: make(chan struct{})}
+		store: &store{}, log: &testkit.Log{}, done: make(chan struct{}), layers: world.Layers()}
 }
 
 // start runs the app until the test ends.
@@ -118,11 +159,13 @@ func (r *rig) start() {
 	if err != nil {
 		r.t.Fatal(err)
 	}
-	atlas := world.World()
-	painter := func(g layout.Geometry) Painter { return drawn{paint.New(g, fonts, screens.About{}, atlas)} }
+	atlas, layers := world.World(), r.layers
+	painter := func(g layout.Geometry) Painter {
+		return drawn{paint.New(g, fonts, screens.About{}, atlas, paint.Built{Layers: layers, Picture: testkit.Picture, Log: r.log})}
+	}
 	ctx, cancel := context.WithCancel(context.Background())
 	a := New(Deps{
-		Desk:  application.Open(atlas, r.store, r.log),
+		Desk:  application.Open(atlas, layers, r.store, r.log),
 		Stock: reading.Stock{Source: r.web, Library: r.lib, Pictures: r.web, Log: r.log},
 		Has:   paint.Has(fonts), Log: r.log,
 		Painters: Painters{Landscape: painter(layout.Landscape), Portrait: painter(layout.Portrait)},
@@ -156,7 +199,7 @@ func (r *rig) control(i int) {
 	if err != nil {
 		r.t.Fatal(err)
 	}
-	r.tap(paint.New(geo, fonts, screens.About{}, nil).NavCells(screens.NoControl, false)[i])
+	r.tap(paint.New(geo, fonts, screens.About{}, nil, paint.Built{}).NavCells(screens.NoControl, false)[i])
 }
 
 func (r *rig) menu(button int) {

@@ -121,6 +121,32 @@ go run ./cmd/packborders
 source, change its address and its SHA-256 in `cmd/packborders/main.go`, run it,
 then read what the tests over the real borders say.
 
+## The cities and the roads
+
+`cities.bin` and `roads.bin` in `internal/infrastructure/packed/data` are made the
+same way. The command downloads 133 MB and says how many cities, figures and lines
+it kept and left out; `-from <folder>` reads files already there:
+
+```powershell
+go run ./cmd/packlayers
+```
+
+Which row of which file is which city, by its Wikipedia article, is in
+`internal/infrastructure/sources/cities.json`.
+
+## The voyages and the old maps
+
+`voyages.json` and `oldmaps.json` in the same folder are written by hand. After a
+change to either, this holds every sentence to its article, makes the pictures and
+writes [SOURCES.md](SOURCES.md):
+
+```powershell
+go run ./cmd/packpages
+```
+
+`-only articles` does one part. `-kept` asks no site: what it fetched before is
+read from `build/sources`.
+
 ## Removing it
 
 These delete the app, then everything it kept, bookmarks included. They cannot
@@ -154,12 +180,13 @@ ssh root@<tablet address> "rm -r /home/root/xovi/exthome/appload/chronoatlas"
 | What you see | Why | What to do |
 |---|---|---|
 | "Needs Wi-Fi the first time" | the article is not kept yet and could not be fetched | turn Wi-Fi on, tap "Read about it" again; the log says why |
+| "The sharper copy could not be fetched" | the larger copy of an old map is not kept yet and could not be fetched | turn Wi-Fi on, tap "Look closer" again |
 | "Wikipedia is busy; try again later" | Wikipedia asked the app to wait | try again later; the maps are not affected |
 | "Cannot reach <address> over SSH." | the tablet is asleep, off the network or the address changed | wake it, check its address |
 | "Copying the app failed" | the binary is in use | close InkEpoch, deploy again |
 | A test passes having run nothing | the anti-virus quarantined the test binary | see the top of [TESTING.md](TESTING.md) |
 
-A border or a name that looks wrong is most likely so in the source, which takes
+A border or the name of a state that looks wrong is most likely so in the source, which takes
 reports at
 [its own page](https://github.com/Seshat-Global-History-Databank/cliopatria/issues).
 

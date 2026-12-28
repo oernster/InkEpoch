@@ -17,6 +17,7 @@ import (
 
 	"inkepoch/internal/application"
 	"inkepoch/internal/ui/layout"
+	"inkepoch/internal/ui/paint"
 )
 
 // InternalFault titles the screen that says the app itself failed.
@@ -32,7 +33,9 @@ type Painter interface {
 	Geometry() layout.Geometry
 	Message(title, detail string) *image.RGBA
 
-	Maps(maps []application.Map, closer, further bool) *image.RGBA
+	Maps(maps []application.Map, page layout.MapPage, l application.Legend, leads [layout.MapButtons]bool) (*image.RGBA, []application.Dot)
+	// MapPage is where the page of the one map showing has its parts.
+	MapPage(d *application.Desk) layout.MapPage
 	NavCells(marked int, comparing bool) []image.Rectangle
 
 	List(l application.List, page int, note string, marked int) *image.RGBA
@@ -41,6 +44,10 @@ type Painter interface {
 
 	Lay(v story.View) screens.StoryLayout
 	Article(r reading.Reading, l screens.StoryLayout, page int) *image.RGBA
+
+	Pages
+	// CloserRoom is where an old map looked at closer can be pulled.
+	CloserRoom() image.Rectangle
 }
 
 // Painters are the painters for both layouts (FR-034).
@@ -88,6 +95,14 @@ const (
 	onBookmarks
 	onHistory
 	onArticle
+	// These, the pages beside the map, answer to the places drawn on them.
+	onLayers
+	onFigures
+	onVoyages
+	onVoyage
+	onOldMaps
+	onOldMap
+	onCloser
 )
 
 // App runs one session. Only the run loop's goroutine touches it; the work
@@ -104,8 +119,15 @@ type App struct {
 	pad     application.Pad
 	entered string
 
+	paged paged
+	// dots are the cities drawn on the one map showing.
+	dots []application.Dot
+
 	pictures *reader.Loader
 	article  reader.Article
+	// from is what the article was opened from, at fromPage.
+	from     kind
+	fromPage int
 	fetcher  *reader.Fetcher
 }
 
@@ -166,8 +188,12 @@ func (a *App) draw(ctx context.Context) {
 			a.page = a.article.Turn(ctx, a.pictures, nil, p.Shared().Layout, p.Lay, a.page)
 			frame = p.Article(a.article.Reading, a.article.Laid, a.page)
 		default:
-			closer, further := a.d.Desk.Zooms()
-			frame = p.Maps(a.noted(a.d.Desk.Maps(a.mapSize(p))), closer, further)
+			if a.beside() {
+				frame = a.drawPage(p)
+				break
+			}
+			desk, page := a.d.Desk, p.MapPage(a.d.Desk)
+			frame, a.dots = p.Maps(a.noted(desk.Maps(a.mapSize(p))), page, desk.Legend(), paint.Leads(desk))
 		}
 		a.session().Show(frame)
 	})
@@ -202,11 +228,11 @@ func (a *App) marked() int {
 
 // panels are the places of the maps showing.
 func (a *App) panels(p Painter) []layout.Panel {
-	maps := 1
 	if a.d.Desk.Comparing() {
-		maps = len(p.Geometry().Pair)
+		pair := p.Geometry().Pair
+		return pair[:]
 	}
-	return p.Geometry().Panels(maps)
+	return []layout.Panel{p.MapPage(a.d.Desk).Panel}
 }
 
 // mapSize is the size of each map showing.

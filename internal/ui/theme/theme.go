@@ -23,6 +23,23 @@ var (
 	Coast = color.RGBA{0x88, 0x88, 0x88, 0xff}
 )
 
+// The lines of the roads and of the voyages (FR-053, FR-060) and the marks of
+// a chart, by whose figures they are.
+var (
+	Road       = shared.Red
+	LesserRoad = shared.Orange
+	Water      = shared.Blue
+	Joins      = shared.Red
+	Seen       = shared.Red
+
+	Tellers = [domain.Tellers]color.RGBA{domain.Buringh: shared.Cyan, domain.Chandler: shared.Red, domain.Modelski: shared.Yellow}
+
+	// Line is a thin line between rows; Note says what came of something asked
+	// for.
+	Line = shared.Line
+	Note = shared.Note
+)
+
 var hues = [domain.Hues]color.RGBA{shared.Red, shared.Orange, shared.Yellow, shared.Green, shared.Cyan, shared.Blue, shared.Purple}
 
 // Hue is the colour of number i that states are filled with (FR-003).

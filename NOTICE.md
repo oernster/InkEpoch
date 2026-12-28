@@ -1,8 +1,8 @@
 # What each licence covers
 
 InkEpoch's own code is © Oliver Ernster, under the GNU General Public License,
-version 3: see [LICENSE](LICENSE). The maps built into it are separate works by
-other people. They keep their own terms; the GPL does not replace them.
+version 3: see [LICENSE](LICENSE). The maps, figures, roads, words and pictures
+built into it are separate works by other people. They keep their own terms; the GPL does not replace them.
 
 ## Borders
 
@@ -28,11 +28,58 @@ warranty; their authors do not endorse InkEpoch.
 The same file holds the land and lakes of [Natural Earth](https://www.naturalearthdata.com),
 which are in the public domain.
 
+## Figures of the cities
+
+`internal/infrastructure/packed/data/cities.bin` holds how many people cities had,
+by three tellers.
+
+- **Tertius Chandler and George Modelski**, as put in tables and on the map by
+  Meredith Reba, Femke Reitsma and Karen C. Seto in "Spatializing 6,000 years of
+  global urbanization from 3700 BC to AD 2000", Scientific Data 3, 2016. The
+  record each file has at DataCite states
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+  [Chandler](https://doi.org/10.6084/m9.figshare.2059494)
+  ([record](https://api.datacite.org/dois/10.6084/m9.figshare.2059494)),
+  [Modelski, ancient](https://doi.org/10.6084/m9.figshare.2059497)
+  ([record](https://api.datacite.org/dois/10.6084/m9.figshare.2059497)) and
+  [Modelski, modern](https://doi.org/10.6084/m9.figshare.2059500)
+  ([record](https://api.datacite.org/dois/10.6084/m9.figshare.2059500)).
+- **E. Buringh**, "European urban population, 700 to 2000", version 1.1, DANS,
+  <https://doi.org/10.17026/dans-xzy-u62q>, under
+  [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Changed here:** rows for one city are joined under the name and the place its
+  Wikipedia article gives. Figures under 1,000 are left out, as are those Buringh
+  worked out from others and those that differ from the ones on both sides of them
+  by a slip of typing. No figure is added or altered.
+
+## Roads
+
+`internal/infrastructure/packed/data/roads.bin` holds three sets, each under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+
+- **Roman Empire:** "A High-Resolution Dataset of Roads of the Roman Empire:
+  Itiner-e static version 2024", by Pau de Soto, Adam Pažout, Tom Brughmans and
+  others, <https://doi.org/10.5281/zenodo.17122148>.
+- **Islamic world:** al-Thurayyā, <https://althurayya.github.io>, by Masoumeh
+  Seydi and Maxim Romanov, after Georgette Cornu's atlas (Brill, 1983).
+- **Northern Europe:** "Viabundus map of premodern European transport and
+  mobility", version 2.1, by Bart Holterman, Maria Carina Dengg and others,
+  <https://doi.org/10.5281/zenodo.25012263>.
+- **Changed here:** the lines are simplified, every corner put on a grid of 0.02
+  degrees. Roman sea lanes that run together are drawn once.
+
+## Words, places and old maps
+
+The sentences on the voyages and the old maps are Wikipedia's, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Those
+of the guide to the ports are from W. H. Schoff's translation of the Periplus, in
+the public domain. Each old map's picture has its own licence.
+[SOURCES.md](SOURCES.md) names the maker, the page and the licence of every one.
+
 ## Articles
 
-None are built in. Those a reader opens are Wikipedia's, under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); each picture has
-its own licence, shown beside it.
+Those a reader opens are Wikipedia's too, under the same licence; each picture has
+its own, shown beside it.
 
 ## Libraries and fonts
 

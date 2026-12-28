@@ -2,6 +2,7 @@ package paint
 
 import (
 	"image"
+	"strings"
 
 	"remarkablepro-common/domain/text"
 	"remarkablepro-common/ui/canvas"
@@ -45,6 +46,19 @@ func RemoveBox(r image.Rectangle) image.Rectangle {
 	return image.Rect(r.Max.X-r.Dy(), r.Min.Y, r.Max.X, r.Max.Y)
 }
 
+// Listed is a name as a row with so much room for it lists it: without the
+// last of the places it is in where the whole has no room.
+func Listed(c canvas.Canvas, name string, room int) string {
+	for c.TextWidth(name, layout.NameLeast, true) > room {
+		at := strings.LastIndex(name, ", ")
+		if at < 0 {
+			break
+		}
+		name = name[:at]
+	}
+	return name
+}
+
 func (p *Painter) row(c canvas.Canvas, r image.Rectangle, row application.Row) {
 	const (
 		side, sideTop = 90, 28
@@ -54,6 +68,9 @@ func (p *Painter) row(c canvas.Canvas, r image.Rectangle, row application.Row) {
 		reach         = 20
 		thin          = 2
 	)
+	if row.City {
+		dot(c, r.Min.Add(image.Pt(side/2, sideTop+side/2)), application.Radii[0], false)
+	}
 	if row.Hue != application.NoHue {
 		swatch(c, screens.Rect(r.Min.X, r.Min.Y+sideTop, side, side), row.Hue)
 	}
@@ -64,13 +81,15 @@ func (p *Painter) row(c canvas.Canvas, r image.Rectangle, row application.Row) {
 		right = b.Min.X
 		screens.Cross(c, float64(b.Min.X+b.Dx()/2), float64(b.Min.Y+b.Dy()/2), reach)
 	}
-	c.Text(text.FitWords(row.Name, c.Fits(right-x, layout.ReadPx, true)), x, r.Min.Y+nameDrop, layout.ReadPx, true, theme.Black, canvas.Start)
+	name := Listed(c, row.Name, right-x)
+	px := largest(c, name, right-x, layout.ReadPx, layout.NameLeast, canvas.SansBold)
+	c.Text(text.FitWords(name, c.Fits(right-x, px, true)), x, r.Min.Y+nameDrop, px, true, theme.Black, canvas.Start)
 	c.Text(text.FitWords(row.Under, c.Fits(right-x, layout.ReadPx, false)), x, r.Min.Y+underDrop, layout.ReadPx, false, theme.Black, canvas.Start)
 	c.Fill(image.Rect(r.Min.X, r.Max.Y-thin, r.Max.X, r.Max.Y), theme.Black)
 }
 
 // Find draws the search (FR-027, FR-028): the letters entered, a page of the
-// states they find and the keyboard.
+// states and the cities they find and the keyboard.
 func (p *Painter) Find(entered string, l application.List, page int) *image.RGBA {
 	c := p.newFrame()
 	c.Text(l.Title, layout.Margin, screens.StoryTitleY, screens.StoryTitlePx, true, theme.Black, canvas.Start)

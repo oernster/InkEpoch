@@ -4,8 +4,6 @@ import (
 	"image"
 
 	"remarkablepro-common/domain/surface"
-
-	"inkepoch/internal/domain"
 )
 
 // Landscape is the map of LAYOUT-MOCKUP.svg, 2160 by 1620; the two compared
@@ -27,7 +25,6 @@ func landscape() Geometry {
 		cardH      = 300
 		cardUp     = 340
 		timeline   = 1262
-		creditY    = 1424
 		navRule    = 1462
 		barTop     = 1332
 		pairMapH   = 1240
@@ -44,18 +41,17 @@ func landscape() Geometry {
 	mid := g.Width / 2
 	g.Single = Panel{
 		Map: rect(0, header, g.Width, mapHeight), Year: image.Pt(yearX, yearY), YearPx: yearPx,
-		Card: rect(Margin, header+mapHeight-cardUp, cardW, cardH),
+		Card: rect(Margin, header+mapHeight-cardUp, cardW, cardH), Buttons: MapButtons,
 	}.arrows(apart, arrowTop)
 	g.Mark, g.Count = rect(Margin, arrowTop, mark, mark), image.Pt(countX, countY)
 	for i := range g.Pair {
 		m := rect(i*mid, pairHeader, mid, pairMapH)
 		g.Pair[i] = Panel{
-			Map: m, Year: image.Pt(m.Min.X+mid/2, pairYearY), YearPx: pairYearPx, Tall: true,
+			Map: m, Year: image.Pt(m.Min.X+mid/2, pairYearY), YearPx: pairYearPx, Tall: true, Buttons: Layers,
 			Card: rect(m.Min.X+pairInset, m.Max.Y-pairInset-pairCardH, mid-pairInset-pairInset, pairCardH),
 		}.arrows(pairApart, pairArrow)
 	}
 	g.timeline(timeline)
-	g.Credits, g.PairCredits = []int{creditY}, []int{creditY}
 	g.search(foundRows, foundWide)
 	g.pad(padW, padH, padTop, digitsTop, padNoteY)
 	return g
@@ -79,8 +75,8 @@ func portrait() Geometry {
 		countX     = 1366
 		cardTop    = 1100
 		cardH      = 480
+		largestY   = 1134
 		timeline   = 1748
-		creditY    = 1922
 		navRule    = 2010
 		barTop     = 1880
 		pairMapH   = 780
@@ -97,39 +93,20 @@ func portrait() Geometry {
 	mid := g.Width / 2
 	g.Single = Panel{
 		Map: rect(0, header, g.Width, mapHeight), Year: image.Pt(mid, yearY), YearPx: yearPx, Tall: true,
-		Card: rect(Margin, cardTop, g.Width-Margin-Margin, cardH),
+		Card: rect(Margin, cardTop, g.Width-Margin-Margin, cardH), Buttons: MapButtons,
 	}.arrows(apart, arrowTop)
 	g.Mark, g.Count = rect(Margin, markTop, mark, mark), image.Pt(countX, countY)
 	for i := range g.Pair {
 		top := i * (pairHeader + pairMapH)
 		m := rect(0, top+pairHeader, g.Width, pairMapH)
 		g.Pair[i] = Panel{
-			Map: m, Year: image.Pt(mid, top+pairYearY), YearPx: pairYearPx,
+			Map: m, Year: image.Pt(mid, top+pairYearY), YearPx: pairYearPx, Buttons: Layers,
 			Card: rect(Margin, m.Max.Y-pairInset-pairCardH, g.Width-Margin-Margin, pairCardH),
 		}.arrows(pairApart, top+pairArrow)
 	}
 	g.timeline(timeline)
-	g.Credits = []int{creditY, creditY + creditStep}
-	g.PairCredits = g.Credits
-	g.largest()
+	g.Largest = g.largestFrom(largestY)
 	g.search(foundRows, foundWide)
 	g.pad(padW, padH, padTop, digitsTop, padNoteY)
 	return g
-}
-
-// largest places the largest states' rows in two columns.
-func (g *Geometry) largest() {
-	const (
-		titleY  = 1134
-		top     = 1166
-		step    = 86
-		columns = 2
-		column  = 780
-		width   = 750
-		rows    = domain.Largest / columns
-	)
-	g.Largest.TitleY = titleY
-	for i := range domain.Largest {
-		g.Largest.Rows = append(g.Largest.Rows, rect(Margin+i/rows*column, top+i%rows*step, width, step))
-	}
 }

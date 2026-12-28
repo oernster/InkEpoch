@@ -2,12 +2,12 @@ package paint
 
 import (
 	"image"
-	"strings"
 	"testing"
 
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/geography"
+	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/reader"
@@ -33,7 +33,7 @@ func painterIn(t *testing.T, g layout.Geometry) *Painter {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return New(g, fonts, about, testkit.World())
+	return New(g, fonts, about, testkit.World(), Built{Layers: testkit.Layers(), Picture: commonkit.Picture, Log: &commonkit.Log{}})
 }
 
 // Nothing worded is wider than its place, in any state it can be in.
@@ -64,10 +64,10 @@ func TestEveryWordFitsItsPlace(t *testing.T) {
 			}
 		}
 		longest := domain.Year(-3400).String()
-		for _, pn := range append(g.Panels(1), g.Panels(len(g.Pair))...) {
+		for _, pn := range append([]layout.Panel{g.Single}, g.Pair[:]...) {
 			fits(longest, pn.YearPx, true, pn.Later.Min.X-pn.Earlier.Max.X)
 			at := pn.CardParts()
-			fits(readLabel, layout.ReadPx, true, at.Read.Dx())
+			fits(application.ReadLabel, layout.ReadPx, true, at.Read.Dx())
 			fits(historyLabel, layout.ReadPx, true, at.History.Dx())
 			fits(worldLabel, layout.WorldPx, true, pn.Button(layout.World).Dx()+apart/2)
 			for _, s := range []string{reader.SaysFetching, reader.SaysOffline, reader.SaysNone, reader.SaysRefused, longest + " to " + longest} {
@@ -111,13 +111,6 @@ func TestEveryWordFitsItsPlace(t *testing.T) {
 				fits(k.Label, layout.ReadPx, true, k.Box.Dx())
 			}
 		}
-		credits := []string{strings.Join(application.MapCredits, " ")}
-		if len(g.Credits) > 1 {
-			credits = application.MapCredits
-		}
-		for _, s := range credits {
-			fits(s, layout.CreditPx, false, full)
-		}
 		for i, s := range domain.Stops[1:] {
 			between := g.Timeline.X(s) - g.Timeline.X(domain.Stops[i])
 			fits(domain.StopLabel(domain.Stops[i]), layout.StopPx, false, between+c.TextWidth(domain.StopLabel(domain.Stops[i]), layout.StopPx, false)/2-c.TextWidth(domain.StopLabel(s), layout.StopPx, false)/2)
@@ -138,7 +131,7 @@ func TestTheMapsColours(t *testing.T) {
 			return image.Pt(int(x), int(y)).Add(g.Single.Map.Min)
 		}
 		m := application.Map{Year: 1279, Frame: f, Records: []int{0, 1}, Card: &application.Card{Recorded: true, Record: 0, Place: geography.Place{Lon: 10, Lat: 3}}}
-		img := p.Maps([]application.Map{m}, true, false)
+		img, _ := p.Maps([]application.Map{m}, g.Page(0, layout.PlaceCard), application.Legend{}, [layout.MapButtons]bool{})
 		for _, c := range []struct {
 			at   image.Point
 			want any
@@ -162,7 +155,7 @@ func TestEveryScreenHasItsLayoutsSize(t *testing.T) {
 			"menu": p.Menu(), "about": p.About(screens.About{Title: "T"}), "choices": p.Choices("T", []string{"One"}, 0), "message": p.Message("T", "Detail"),
 			"licence": p.Licence(v, 0), "article": p.Article(r, p.Lay(v), 0), "empty list": p.List(application.List{Title: "T", Empty: "None"}, 0, "", screens.NoControl),
 			"empty search": p.Find("a ", application.List{Title: "T"}, 0), "pad": p.Pad(application.Pad{Title: "T", Note: "Note"}, layout.NavYear),
-			"no states": p.Maps([]application.Map{{Year: 1, Frame: domain.World.On(domain.WholeWorld, g.Single.Map.Dx(), g.Single.Map.Dy())}}, false, false),
+			"no states": alone(p, 1),
 		} {
 			if img.Rect != image.Rect(0, 0, g.Width, g.Height) {
 				t.Errorf("%s: %s is %v", g.Layout, name, img.Rect)
@@ -172,6 +165,14 @@ func TestEveryScreenHasItsLayoutsSize(t *testing.T) {
 			t.Errorf("%s: another layout's screens", g.Layout)
 		}
 	}
+}
+
+// alone draws the made-up world's map of a year with nothing on it.
+func alone(p *Painter, y domain.Year) *image.RGBA {
+	d := open(p)
+	d.Go(y)
+	img, _ := p.Alone(d)
+	return img
 }
 
 func TestTheFontsHaveTheLettersUsed(t *testing.T) {

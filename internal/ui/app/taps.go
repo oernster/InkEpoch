@@ -34,6 +34,10 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 // ends, made by a finger that slid.
 func (a *App) drag(ctx context.Context, d surface.Drag) (gone bool) {
 	p := a.painter()
+	if a.panned(p, d) {
+		a.draw(ctx)
+		return false
+	}
 	i, onPanel := a.panelAt(p, d.From)
 	if a.over != onMap || !onPanel || a.covered(p, i, d.From) {
 		return a.tap(ctx, d.To)
@@ -60,7 +64,7 @@ func (a *App) covered(p Painter, i int, at image.Point) bool {
 
 // mapButton is the button on the map in pn at a pixel; negative for none.
 func mapButton(pn layout.Panel, at image.Point) int {
-	for i := range layout.MapButtons {
+	for i := range pn.Buttons {
 		if at.In(pn.Button(i)) {
 			return i
 		}
@@ -70,6 +74,9 @@ func mapButton(pn layout.Panel, at image.Point) int {
 
 // answer does what a tap asks; false when it was on nothing.
 func (a *App) answer(ctx context.Context, p Painter, at image.Point) bool {
+	if a.beside() {
+		return a.tapPage(ctx, at)
+	}
 	comparing := a.over == onMap && a.d.Desk.Comparing()
 	cells := p.NavCells(a.marked(), comparing)
 	if i := slices.IndexFunc(cells, func(r image.Rectangle) bool { return screens.MenuHit(r, at) }); i >= 0 {
@@ -95,6 +102,12 @@ func (a *App) answer(ctx context.Context, p Painter, at image.Point) bool {
 		}
 		return ok
 	case onArticle:
+		if at.In(p.Geometry().Reader.StoryBack) {
+			page := a.fromPage
+			a.show(a.from)
+			a.page = page
+			return true
+		}
 		return a.tapPages(p, at, a.article.Laid.Pages())
 	}
 	return a.tapMap(ctx, p, at)
@@ -183,7 +196,7 @@ func (a *App) tapFind(p Painter, at image.Point) bool {
 	}
 	if i, ok := a.row(places, len(found), at); ok {
 		a.show(onMap)
-		a.d.Desk.ShowState(found[i], p.Geometry().Single.Map.Size())
+		a.d.Desk.Show(found[i], p.Geometry().Single.Map.Size())
 		return true
 	}
 	k, on := keys.Pressed(p.Geometry().Keys, at)
@@ -238,9 +251,12 @@ func (a *App) tapMap(ctx context.Context, p Painter, at image.Point) bool {
 	case layout.World:
 		desk.World()
 		return true
+	case layout.Layers:
+		a.show(onLayers)
+		return true
 	}
 	if i, on := a.panelAt(p, at); on {
-		desk.Tap(i, size, at.Sub(panels[i].Map.Min))
+		desk.Tap(i, size, at.Sub(panels[i].Map.Min), a.dots...)
 		a.fetcher.Forget()
 		return true
 	}
@@ -251,13 +267,13 @@ func (a *App) tapMap(ctx context.Context, p Painter, at image.Point) bool {
 		desk.Go(g.Timeline.Year(at.X))
 		return true
 	}
-	if card {
+	m, rows := desk.Maps(size)[0], p.MapPage(desk).Largest.Rows
+	if card || m.Roads != nil { // no list of states
 		return false
 	}
-	records := desk.Maps(size)[0].Records
-	for i, r := range g.Largest.Rows[:min(len(records), len(g.Largest.Rows))] {
+	for i, r := range rows[:min(len(m.Records), len(rows))] {
 		if at.In(r) {
-			desk.Pick(records[i])
+			desk.Pick(m.Records[i])
 			return true
 		}
 	}
@@ -272,12 +288,14 @@ func (a *App) tapCard(ctx context.Context, i int, size image.Point, parts layout
 		a.fetcher.Forget()
 	case at.In(parts.History):
 		a.show(onHistory)
+	case at.In(parts.Figures):
+		a.show(onFigures)
 	case at.In(parts.Read):
 		card := a.d.Desk.Maps(size)[i].Card
-		if !card.Recorded {
+		if card.Topic == "" {
 			return false
 		}
-		a.read(ctx, a.d.Desk.Topic(card.Record))
+		a.read(ctx, card.Topic)
 	default:
 		return false
 	}

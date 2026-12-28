@@ -36,6 +36,7 @@ const (
 	Closer = iota
 	Further
 	World
+	Layers // on the page of one map alone (FR-037)
 	MapButtons
 )
 
@@ -53,6 +54,9 @@ const (
 	DigitPx   = 88
 	WorldPx   = 32
 	StopPx    = 36
+	KeyPx     = 34
+	CardPx    = 42 // a city's buttons, of which its card has three
+	SaysPx    = 38
 	TagPx     = 32
 	CreditPx  = 32
 	NameLeast = 30
@@ -61,14 +65,16 @@ const (
 func rect(x, y, w, h int) image.Rectangle { return screens.Rect(x, y, w, h) }
 
 // Panel is one map's place with its year over it, the arrows either side of
-// that and its card. A Tall card's two buttons stand one above the other.
+// that and its card. A Tall card's two buttons stand one above the other; a
+// City's has three in a row. Buttons is how many stand on the map.
 type Panel struct {
 	Map            image.Rectangle
 	Year           image.Point // the middle of the baseline
 	YearPx         int
 	Earlier, Later image.Rectangle
 	Card           image.Rectangle
-	Tall           bool
+	Tall, City     bool
+	Buttons        int
 }
 
 // The arrows' boxes and the buttons on the map.
@@ -99,6 +105,10 @@ func (p Panel) arrows(apart, top int) Panel {
 // Card is where a card's parts sit.
 type Card struct {
 	Swatch, Close, Read, History image.Rectangle
+	// Figures is a city's own, as are the middle of its dot and the start of
+	// its third line.
+	Figures   image.Rectangle
+	Dot, Says image.Point
 	// Name and Under are the ends of the baselines of its two lines; no name
 	// runs past NameRight, no second line past UnderRight.
 	Name, Under           image.Point
@@ -129,6 +139,9 @@ func (p Panel) CardParts() Card {
 		Close:  rect(r.Max.X-cross, r.Min.Y, cross, cross),
 		Name:   r.Min.Add(image.Pt(textX, nameY)), Under: r.Min.Add(image.Pt(textX, underY)),
 		NameRight: r.Max.X - cross, UnderRight: r.Max.X - pad,
+	}
+	if p.City {
+		return p.cityParts(c)
 	}
 	if p.Tall {
 		c.Read = rect(r.Min.X+pad, r.Min.Y+tallTop, r.Dx()-pad-pad, tallHeight)
@@ -191,15 +204,10 @@ type Geometry struct {
 	Mark             image.Rectangle
 	Name, Tag, Count image.Point
 	// Single is the one map; Pair the two compared (FR-024).
-	Single   Panel
-	Pair     [2]Panel
-	Timeline Timeline
-	Largest  Largest // no rows in landscape
-	// Credits are the baselines of the map's credit; one for both lines when
-	// they fit side by side.
-	Credits     []int
-	PairCredits []int
-
+	Single      Panel
+	Pair        [2]Panel
+	Timeline    Timeline
+	Largest     Largest // no rows in landscape
 	NavRule     int
 	NavY        int
 	MenuControl image.Rectangle
@@ -211,14 +219,6 @@ type Geometry struct {
 	Typed       image.Rectangle
 	Keys        []keys.Key
 	Pad         Pad
-}
-
-// Panels are the maps' places when count are showing.
-func (g Geometry) Panels(count int) []Panel {
-	if count == len(g.Pair) {
-		return g.Pair[:]
-	}
-	return []Panel{g.Single}
 }
 
 // For is the geometry of layout l.
@@ -235,7 +235,6 @@ const (
 	countY      = 90
 	menuBars    = 64
 	navDrop     = 37
-	creditStep  = 42
 	pairHeader  = 124
 	pairYearY   = 98
 	pairYearPx  = 88

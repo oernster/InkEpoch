@@ -8,10 +8,12 @@ import (
 
 	"inkepoch"
 	"inkepoch/internal/infrastructure/borders"
+	"inkepoch/internal/infrastructure/packed"
+	"inkepoch/internal/ui/paint"
 	"inkepoch/internal/ui/shot"
 )
 
-// Every screen in both layouts over the real borders, each inspected against
+// Every screen in both layouts over what is built in, each inspected against
 // its mock-up before it was kept (FR-001 to FR-006, FR-011, FR-024).
 func TestTheScreensMatchTheirGoldens(t *testing.T) {
 	about, err := screens.NewAbout(inkepoch.Manifest, inkepoch.Logo)
@@ -22,7 +24,13 @@ func TestTheScreensMatchTheirGoldens(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	shots, err := shot.Draw(atlas, about, &commonkit.Log{})
+	layers, err := packed.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	// A plain picture stands for every old map's, so that packing one afresh
+	// changes no golden; the pictures are looked at on their own.
+	shots, err := shot.Draw(atlas, paint.Built{Layers: layers, Picture: commonkit.Picture, Log: &commonkit.Log{}}, about)
 	if err != nil {
 		t.Fatal(err)
 	}
