@@ -67,9 +67,7 @@ Out of scope (decided, not deferred):
 - CurioVault: REQUIREMENTS.md, whose article reader this shares
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002
   (colours)
-- LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg, the world in each layout;
-  LAYOUT-PLACE-MOCKUP.svg and PORTRAIT-PLACE-MOCKUP.svg, a state tapped; a
-  LAYOUT and a PORTRAIT drawing for each layer and each page beside the map
+- The approved screens, one per layout: the golden images in `cmd/screenshot/testdata`
 
 ## 2. Overall description
 

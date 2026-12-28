@@ -10,7 +10,7 @@ import (
 func near(a, b float64) bool { return math.Abs(a-b) < 0.01 }
 
 // The whole world fills the width of the map in landscape, as
-// LAYOUT-MOCKUP.svg draws it, from 85 north to 60 south.
+// the landscape drawing draws it, from 85 north to 60 south.
 func TestTheWholeWorld(t *testing.T) {
 	t.Parallel()
 	const width, height = 2160, 1088

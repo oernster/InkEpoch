@@ -1,12 +1,7 @@
 # Architecture
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
-are [LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) and
-[LAYOUT-PLACE-MOCKUP.svg](LAYOUT-PLACE-MOCKUP.svg) in landscape,
-[PORTRAIT-MOCKUP.svg](PORTRAIT-MOCKUP.svg) and
-[PORTRAIT-PLACE-MOCKUP.svg](PORTRAIT-PLACE-MOCKUP.svg) in portrait. The layers and
-the pages beside the map each have a `LAYOUT-…-MOCKUP.svg` and a
-`PORTRAIT-…-MOCKUP.svg` of their own.
+are the golden images in `cmd/screenshot/testdata`, one for each layout.
 
 ## 1. Invariants
 

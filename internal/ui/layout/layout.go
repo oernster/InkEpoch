@@ -1,5 +1,5 @@
 // Package layout is where everything sits on the atlas's screens, in pixels, in
-// each layout: the map of LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg, the two
+// each layout: the map of the landscape drawing and the portrait drawing, the two
 // maps compared, the lists, the search and the number pad. It draws nothing.
 package layout
 

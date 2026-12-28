@@ -6,7 +6,7 @@ import (
 	"remarkablepro-common/domain/surface"
 )
 
-// Landscape is the map of LAYOUT-MOCKUP.svg, 2160 by 1620; the two compared
+// Landscape is the map of the landscape drawing, 2160 by 1620; the two compared
 // stand side by side.
 var Landscape = landscape()
 
@@ -57,7 +57,7 @@ func landscape() Geometry {
 	return g
 }
 
-// Portrait is the map of PORTRAIT-MOCKUP.svg, 1620 by 2160: the largest
+// Portrait is the map of the portrait drawing, 1620 by 2160: the largest
 // states or the card beneath the map; the two compared stand one above the
 // other.
 var Portrait = portrait()
