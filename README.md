@@ -12,7 +12,7 @@ two years can be [compared](cmd/screenshot/testdata/inkepoch-compare-landscape.p
 A historical atlas for the reMarkable Paper Pro. It shows who held which land in
 any year from 3400 BCE to 2024 and moves through place and time with a tap.
 Cities, roads, voyages and old maps go with it. All of that is built in and needs
-no network.
+no network. A full Wikipedia article needs Wi-Fi the first time you open it.
 
 > **Commercial licences available.** InkEpoch is free and open source under
 > GPL-3.0. If those terms do not suit what you are building, such as a
@@ -134,6 +134,14 @@ After a reMarkable software update, AppLoad has to be
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 - [SOURCES.md](SOURCES.md): the makers and the licences of the old maps and the words
+
+## Room on the tablet
+
+InkEpoch takes about 38 MB. InkFoundry keeps the old copy until an update is in place, so an update needs about twice that for a moment.
+
+Each Wikipedia article you open is kept with its pictures and is not in that figure. The two measured took about 6 MB each with their sharper maps. Nothing kept is removed by itself, so it grows as you read. The app does not watch the room left. On a full tablet a new article does not open. If you mean to read a lot, about 500 MB free is a sensible amount: room for some 80 of those.
+
+There is no way to clear only the saved articles. Removing the app with InkFoundry can delete them only together with your bookmarks and settings: those cannot be brought back. The app then has to be installed again.
 
 ## Supporting the project
 
