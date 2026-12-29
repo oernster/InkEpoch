@@ -30,14 +30,10 @@ const (
 // Credits are what About says the atlas ships from others (FR-033).
 var Credits = []screens.Credit{
 	{Project: "Borders: Cliopatria, one research project's account", Terms: "Seshat project; CC BY 4.0, simplified; creativecommons.org/licenses/by/4.0"},
-	{Project: "Coasts: Natural Earth", Terms: "Public domain"},
-	{Project: "City figures: Chandler; Modelski; Reba and others, 2016", Terms: "CC BY 4.0, simplified"},
-	{Project: "City figures: Eltjo Buringh, 2021", Terms: "CC0"},
-	{Project: "Roman roads: Itiner-e", Terms: "CC BY 4.0, simplified; itiner-e.org"},
-	{Project: "Roads of the Islamic lands: al-Thurayyā, after Cornu's atlas", Terms: "CC BY 4.0, simplified; althurayya.github.io"},
-	{Project: "Roads of northern Europe: Viabundus 2.1", Terms: "CC BY 4.0, simplified; viabundus.eu"},
+	{Project: "City figures: Chandler; Modelski; Reba and others, 2016", Terms: "CC BY 4.0, some left out; Eltjo Buringh, 2021: CC0"},
+	{Project: "Roads: Itiner-e (Roman); al-Thurayyā, after Cornu's atlas (Islamic lands); Viabundus 2.1 (northern Europe)", Terms: "CC BY 4.0, simplified; itiner-e.org, althurayya.github.io, viabundus.eu"},
 	{Project: "Voyages, places and words: Wikipedia", Terms: "CC BY-SA 4.0; creativecommons.org/licenses/by-sa/4.0"},
-	{Project: "Old maps: Wikimedia Commons", Terms: "each credited on its page"},
+	{Project: "Coasts: Natural Earth, public domain; old maps: Wikimedia Commons", Terms: "each credited on its page"},
 }
 
 // Maps draws the map page: one map with its card, its timeline and in portrait

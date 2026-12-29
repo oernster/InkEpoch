@@ -99,7 +99,7 @@ The borders and the drawing, measured on 2026-12-22:
 | Size | 177 MB as published; 1.15 MB as built in, on a grid of 0.02 degrees with each shared border kept once |
 | Loading on the tablet | 0.37 to 0.46 seconds for every record |
 | Drawing on the tablet | 12 maps, three views in four years, in both layouts, over two runs: 0.20 to 1.26 seconds each |
-| Seven colours | One colour per state for all time leaves 14 of 6,258 pairs of neighbours sharing one |
+| Seven colours | One colour per state for all time leaves 12 of 6,258 pairs of neighbours sharing one |
 
 The layers, measured on 2026-12-28:
 
@@ -166,11 +166,12 @@ Acceptance: Mexico in 1914 is grey; the words are on the golden images.
 InkEpoch shall fill each state with one of the seven pure hues, the same one
 in every year.
 Acceptance: the Roman Empire has one colour in 1 CE and in 300; a test counts
-the neighbours that share a colour and fails above the 14 measured.
+the neighbours that share a colour and fails above 14.
 
 **FR-004 Names** (Must)
 InkEpoch shall write a state's name on it, the largest state first, where
 the name fits its place without touching another name, a button or the card.
+While a layer is on, only the largest states are named.
 Acceptance: no two names overlap on any golden image; a state left without a
 name gives it when tapped (FR-016).
 
@@ -187,7 +188,8 @@ of the heading touch.
 **FR-006 Largest states** (Must)
 While no card is showing in portrait, InkEpoch shall list beneath the map the
 twelve largest states within the view, each with its colour; a tap on one
-opens its card.
+opens its card. The key to the cities leaves room for fewer; while roads are drawn there
+is no list.
 Acceptance: the list for 1279 starts with the Mongol Empire.
 
 **FR-007 Zoom** (Must)
@@ -331,8 +333,8 @@ years.
 Acceptance: "fran" lists the Kingdom of France; "dai" lists Đại Việt.
 
 **FR-028 Nothing found** (Must; the failure path of FR-027)
-If no state matches, then InkEpoch shall say so and keep the letters.
-Acceptance: "zzz" shows "No state has a word starting with zzz."
+If no state or city matches, then InkEpoch shall say so and keep the letters.
+Acceptance: "zzz" shows "No state or city has a word starting with zzz."
 
 **FR-029 Show a found state** (Must)
 When the reader taps a state in the list, InkEpoch shall show the map of the
@@ -384,7 +386,7 @@ with a button to 1500.
 **FR-040 Layers are kept** (Should)
 InkEpoch shall open with the layers the reader left on; if the kept choice
 cannot be read, it shall open with none.
-Acceptance: Cities on, close, open: Cities is on. A spoilt settings file: the
+Acceptance: Cities on, close, open: Cities is on. A spoilt state file: the
 map opens with no layer.
 
 #### Cities
@@ -504,7 +506,7 @@ Acceptance: nine rows, from the 1st century to 1836.
 **FR-059 A voyage** (Must)
 When the reader taps a voyage, InkEpoch shall show a map with numbered stops,
 the list of the same numbers with places and dates and the quoted sentence of
-the stop chosen.
+the stop chosen. The guide to the ports gives no dates.
 Acceptance: Magellan's stop 11 is Tidore, 8 November 1521, with its sentence.
 
 **FR-060 Lines between stops** (Must)
@@ -519,7 +521,7 @@ Acceptance: Ocelis has a row and no mark.
 
 **FR-062 From a voyage to the atlas** (Should)
 When the reader taps "The world in" with a year, InkEpoch shall show the map of
-the voyage's first year.
+the voyage's first year; for the guide, which has none, that of 50 CE.
 Acceptance: Magellan's opens 1519.
 
 #### Old maps
@@ -586,9 +588,9 @@ of the new layout.
 | NFR-LEGIBLE-001 | No text is smaller than 52 px except names on the map, the timeline's years, the tagline, the World button, credits, the names and keys of what lies on the map, a city's card and the pages beside the map. Of those a sentence, a button and a figure are at least 34 px; nothing is below 30 px | A test over the size table |
 | NFR-FIT-001 | Every city's card and figures, every stop of a voyage and every old map is laid out in both layouts with no word cut or overlapping | A test over all the data |
 | NFR-SHAPE-001 | Neighbours that share a border in the source share it on the map, with no gap or overlap made by the simplifying | A test over the packed borders |
-| NFR-NET-001 | Nothing is fetched except an article the reader asks for, at CurioVault's pace and limits | A test counting requests |
+| NFR-NET-001 | Nothing is fetched except an article or a sharper old map the reader asks for, at CurioVault's pace and limits | A test counting requests |
 | NFR-NET-002 | The layers and the pages beside the map fetch nothing but the article or the sharper old map the reader asks for | A test counting requests |
-| NFR-AWAKE-001 | The tablet is kept awake only while an article is being fetched, for at most 30 seconds after it ends | The shared `awake` tests |
+| NFR-AWAKE-001 | The tablet is kept awake only while an article or a sharper old map is being fetched, for at most 30 seconds after it ends | The shared `awake` tests |
 | NFR-DATA-001 | Losing power during a save leaves the file as it was before or after it, never part of each | The shared atomic write's test |
 | NFR-DATA-002 | Each figure, line, stop and old map carries its source; none is worked out, joined or moved beyond the grid | A test over the data built in |
 | NFR-PRIV-001 | Nothing leaves the tablet but requests for articles and pictures, each naming the app, its version and its public page, with nothing about the reader | A test of the request; review of every request |
@@ -615,8 +617,8 @@ shows that account alone and About says so.
   larger lakes over them.
 - **Cities:** each has the name and the place of its Wikipedia article, today's
   name. Its figures are those of the rows matched to it, less those under 1,000,
-  those a source worked out from others and slips of typing: a figure ten times
-  as large or as small as both beside it.
+  those a source worked out from others and slips of typing: a figure five times
+  as large or as small as both beside it. Four more, read by hand, are refused as wrong.
 - **Roads:** each line is its source's on the borders' grid. None is joined to
   another or dated by itself.
 - **State kept on the tablet:** the last year and view, the layers that are on,

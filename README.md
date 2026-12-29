@@ -52,7 +52,7 @@ likes to wander through history on a map.
 - **Roads:** the Roman Empire's, the Islamic world's and northern Europe's, each
   in the years it is known for.
 - **Voyages:** nine journeys, from a guide to the ports of the 1st century to
-  Darwin's, stop by stop with the date and a sentence on each.
+  Darwin's, stop by stop with a sentence on each. All but the guide give the dates.
 - **Old maps:** 59 of them, whole and close up. Looking closer fetches a sharper
   copy over Wi-Fi and keeps it; without one the copy built in is enlarged.
 - **Bookmarks** keep a map to come back to.
@@ -97,7 +97,7 @@ On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
-Then, with Go 1.26 installed:
+Then, with Go 1.26 installed and the computer online:
 
 ```powershell
 git clone https://github.com/oernster/InkEpoch.git
@@ -130,6 +130,7 @@ After a reMarkable software update, AppLoad has to be
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 - [SOURCES.md](SOURCES.md): the makers and the licences of the old maps and the words

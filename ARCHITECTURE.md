@@ -2,6 +2,7 @@
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
 are the golden images in `cmd/screenshot/testdata`, one for each layout.
+[DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md) says what each choice gains and costs.
 
 ## 1. Invariants
 
@@ -100,7 +101,7 @@ outline is smoothed.
 `Desk.Legend` answers what the key says and `MapPage` how tall it is; the map gives
 up that much of its height. The largest cities take their places first, then the
 states' names, then the other cities from the largest down: a dot that would touch
-something waits for a closer look. The painter hands back the dots it drew, since
+something waits for a closer look. Fewer states are named while a layer is on. The painter hands back the dots it drew, since
 only those can be tapped. With roads on, the land is grey and the states' borders
 black, so that a line's colour means what the key says.
 
@@ -122,11 +123,11 @@ keeps it; one over 8 MiB is refused. Until it comes, else where it cannot be had
 
 One goroutine, `app.Run`, owns the desk and the screen. The map is at the bottom;
 the number pad, the search, the lists and an article open over it. A drag on the
-map moves it. A drag anywhere else is a tap where it lifted, so a finger that
-slides on a button still presses it.
+map moves it, as one does on an old map looked at closer. A drag anywhere else is a tap
+where it lifted, so a finger that slides on a button still presses it.
 
-An article is fetched beside the loop, the tablet held awake until it ends.
-Asking for another gives the first up.
+An article or a sharper old map is fetched beside the loop, the tablet held awake until
+it ends. Asking for another article gives the first up.
 
 ### 3.6 What is kept
 
@@ -162,7 +163,7 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | Borders | Cliopatria, each record with its first and last year | Historical Basemaps | that one holds 54 separate years; its author has refused commercial use in writing |
 | Where they live | built into the binary | a database, map packs | 1.15 MB loads in under half a second; there is nothing to install or go missing |
 | Simplifying | one grid for every corner | thinning each border | thinning leaves gaps and overlaps between neighbours |
-| Colours | one a state for all time | the best colours for each year | an empire keeps its colour as the years pass; 14 of 6,258 pairs of neighbours share one |
+| Colours | one a state for all time | the best colours for each year | an empire keeps its colour as the years pass; 12 of 6,258 pairs of neighbours share one |
 | Stepping | to the next year in which the map in view changes | year by year | most years change nothing on screen |
 | Unrecorded land | grey, said in words | left blank, borders guessed | a gap in the source is not an empty land |
 | Figures of cities | the last one stated, with its year | a line drawn between two | nobody counted the years between |

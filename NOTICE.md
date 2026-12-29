@@ -50,7 +50,7 @@ by three tellers.
 - **Changed here:** rows for one city are joined under the name and the place its
   Wikipedia article gives. Figures under 1,000 are left out, as are those Buringh
   worked out from others and those that differ from the ones on both sides of them
-  by a slip of typing. No figure is added or altered.
+  by a slip of typing. So are four that were read by hand and cannot be right. No figure is added or altered.
 
 ## Roads
 
