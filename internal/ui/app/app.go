@@ -129,6 +129,7 @@ type App struct {
 	from     kind
 	fromPage int
 	fetcher  *reader.Fetcher
+	shown    screens.Showing // the page the menu opens over
 }
 
 // New builds the run loop.
@@ -195,7 +196,7 @@ func (a *App) draw(ctx context.Context) {
 			desk, page := a.d.Desk, p.MapPage(a.d.Desk)
 			frame, a.dots = p.Maps(a.noted(desk.Maps(a.mapSize(p))), page, desk.Legend(), paint.Leads(desk))
 		}
-		a.session().Show(frame)
+		a.shown.Show(a.session(), frame)
 	})
 }
 
@@ -261,5 +262,5 @@ func (a *App) guard(work func()) {
 
 func (a *App) fault(detail string) {
 	a.d.Log.Printf("panic: %s", detail)
-	a.session().Show(a.painter().Message(InternalFault, detail))
+	a.shown.Show(a.session(), a.painter().Message(InternalFault, detail))
 }

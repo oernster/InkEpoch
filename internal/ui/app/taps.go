@@ -305,7 +305,7 @@ func (a *App) tapCard(ctx context.Context, i int, size image.Point, parts layout
 // menu shows the corner menu and does what was chosen (FR-033). A drag made
 // over it is not one of the map's.
 func (a *App) menu(ctx context.Context) (gone bool) {
-	c, _ := a.session().MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
+	c, _ := a.shown.Over(func() { a.draw(ctx) })(a.session()).MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
 	select {
 	case <-a.drags:
 	default:

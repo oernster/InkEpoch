@@ -152,7 +152,7 @@ func TestEveryScreenHasItsLayoutsSize(t *testing.T) {
 		v := story.View{Title: "Sample", Body: []story.Block{{Text: "Words."}}}
 		r := reading.Reading{View: v}
 		for name, img := range map[string]*image.RGBA{
-			"menu": p.Menu(), "about": p.About(screens.About{Title: "T"}), "choices": p.Choices("T", []string{"One"}, 0), "message": p.Message("T", "Detail"),
+			"menu": p.Menu(p.newFrame().Img), "about": p.About(screens.About{Title: "T"}), "choices": p.Choices("T", []string{"One"}, 0), "message": p.Message("T", "Detail"),
 			"licence": p.Licence(v, 0), "article": p.Article(r, p.Lay(v), 0), "empty list": p.List(application.List{Title: "T", Empty: "None"}, 0, "", screens.NoControl),
 			"empty search": p.Find("a ", application.List{Title: "T"}, 0), "pad": p.Pad(application.Pad{Title: "T", Note: "Note"}, layout.NavYear),
 			"no states": alone(p, 1),

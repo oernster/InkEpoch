@@ -111,7 +111,7 @@ func (p drawn) Article(r reading.Reading, l screens.StoryLayout, page int) *imag
 func (p drawn) Message(title, detail string) *image.RGBA {
 	return p.frame("message %s: %s", title, detail)
 }
-func (p drawn) Menu() *image.RGBA                   { return p.frame("menu") }
+func (p drawn) Menu(under *image.RGBA) *image.RGBA  { return p.frame("menu over %s", under.Pix) }
 func (p drawn) About(screens.About) *image.RGBA     { return p.frame("about") }
 func (p drawn) Licence(story.View, int) *image.RGBA { return p.frame("licence") }
 

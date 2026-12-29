@@ -358,8 +358,8 @@ whole world in 1279.
 Acceptance: close on Italy in 1500, open on Italy in 1500.
 
 **FR-033 Corner menu** (Must)
-InkEpoch shall offer in the shared corner menu: About, Licence, Close
-InkEpoch and Back. About credits Cliopatria and Natural Earth.
+InkEpoch shall offer in the shared corner menu, which opens over the page showing: Back, About,
+Licence and Close InkEpoch. About credits Cliopatria and Natural Earth.
 Acceptance: Close returns to the tablet's interface.
 
 #### Layers

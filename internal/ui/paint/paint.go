@@ -105,9 +105,8 @@ func (p *Painter) Geometry() layout.Geometry { return p.g }
 func (p *Painter) Shared() screens.Geometry { return p.g.Geometry }
 
 // Menu draws the corner menu (FR-033).
-func (p *Painter) Menu() *image.RGBA {
-	labels := slices.Insert(slices.Clone(menuButtons[:layout.MenuClose]), layout.MenuClose, screens.CloseLabel(p.about.Title), menuButtons[layout.MenuBack])
-	return p.screens.Menu(labels)
+func (p *Painter) Menu(under *image.RGBA) *image.RGBA {
+	return p.screens.Menu(under, append(slices.Clone(menuButtons), screens.CloseLabel(p.about.Title)))
 }
 
 // About draws the About screen.

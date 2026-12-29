@@ -15,10 +15,10 @@ import (
 
 // The corner menu's buttons, top to bottom (FR-033).
 const (
-	MenuAbout = iota
+	MenuBack = iota
+	MenuAbout
 	MenuLicence
 	MenuClose
-	MenuBack
 	MenuButtons
 )
 
