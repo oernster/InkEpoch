@@ -166,7 +166,7 @@ Acceptance: Mexico in 1914 is grey; the words are on the golden images.
 InkEpoch shall fill each state with one of the seven pure hues, the same one
 in every year.
 Acceptance: the Roman Empire has one colour in 1 CE and in 300; a test counts
-the neighbours that share a colour and fails above 14.
+the neighbours that share a colour and fails above 12.
 
 **FR-004 Names** (Must)
 InkEpoch shall write a state's name on it, the largest state first, where

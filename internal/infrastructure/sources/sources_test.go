@@ -106,7 +106,7 @@ func TestABadSourceIsRefused(t *testing.T) {
 // records follow each other, two never holding at once.
 func TestTheColoursBuiltIn(t *testing.T) {
 	t.Parallel()
-	const measured, pairs = 14, 6258
+	const measured, pairs = 12, 6258
 	a, err := borders.Load()
 	if err != nil {
 		t.Fatal(err)
