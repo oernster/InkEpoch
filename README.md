@@ -65,7 +65,7 @@ No figure of a city is ever worked out from others: each is shown with its own
 year. A dashed line between two stops of a voyage only joins them; it is not the
 way taken.
 
-It asks for no account and uses no AI. Nothing leaves the tablet but the
+It asks for no account and has no active AI in the software. Nothing leaves the tablet but the
 requests for an article or a sharper old map you ask for. Each names the app, its version and
 this page, as Wikipedia asks.
 
